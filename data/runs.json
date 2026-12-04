@@ -1,21 +1,21 @@
 {
  "accept": {
-  "at": "2026-12-03 14:27 UTC",
+  "at": "2026-12-04 20:20 UTC",
   "auto": 0,
   "dup": 0,
-  "open": 45,
-  "queued": 4
+  "open": 47,
+  "queued": 2
  },
  "news:bing": {
-  "at": "2026-12-03 14:27 UTC",
+  "at": "2026-12-04 20:20 UTC",
   "companies": 44,
   "error_sample": [],
   "errors": 0,
   "fetched": 646,
-  "kept": 602
+  "kept": 600
  },
  "news:gdelt": {
-  "at": "2026-12-03 14:27 UTC",
+  "at": "2026-12-04 20:20 UTC",
   "companies": 0,
   "error_sample": [
    "3d-systems: RuntimeError: GDELT rate limit; skipped for the rest of this run"
@@ -25,18 +25,17 @@
   "kept": 0
  },
  "news:gnews": {
-  "at": "2026-12-03 14:27 UTC",
-  "companies": 27,
+  "at": "2026-12-04 20:20 UTC",
+  "companies": 28,
   "error_sample": [
-   "desktop-metal: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Desktop+Metal%22+when%3A3d&hl=en-US&gl=US&ceid=US",
-   "eplus3d: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Eplus3D%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen"
+   "farsoon: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Farsoon%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen"
   ],
-  "errors": 2,
-  "fetched": 163,
-  "kept": 68
+  "errors": 1,
+  "fetched": 177,
+  "kept": 88
  },
  "news:newsroom": {
-  "at": "2026-12-03 14:27 UTC",
+  "at": "2026-12-04 20:20 UTC",
   "companies": 0,
   "error_sample": [],
   "errors": 0,
@@ -44,7 +43,7 @@
   "kept": 0
  },
  "sec": {
-  "at": "2026-12-03 14:21 UTC",
+  "at": "2026-12-04 20:13 UTC",
   "companies": 9,
   "error_sample": [],
   "errors": 0,
