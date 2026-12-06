@@ -1,21 +1,21 @@
 {
  "accept": {
-  "at": "2026-12-05 19:52 UTC",
+  "at": "2026-12-06 19:52 UTC",
   "auto": 0,
   "dup": 0,
-  "open": 47,
-  "queued": 0
+  "open": 48,
+  "queued": 1
  },
  "news:bing": {
-  "at": "2026-12-05 19:52 UTC",
+  "at": "2026-12-06 19:52 UTC",
   "companies": 44,
   "error_sample": [],
   "errors": 0,
-  "fetched": 648,
+  "fetched": 647,
   "kept": 602
  },
  "news:gdelt": {
-  "at": "2026-12-05 19:52 UTC",
+  "at": "2026-12-06 19:52 UTC",
   "companies": 0,
   "error_sample": [
    "3d-systems: RuntimeError: GDELT rate limit; skipped for the rest of this run"
@@ -25,17 +25,15 @@
   "kept": 0
  },
  "news:gnews": {
-  "at": "2026-12-05 19:52 UTC",
-  "companies": 28,
-  "error_sample": [
-   "xjet: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22XJet%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen"
-  ],
-  "errors": 1,
-  "fetched": 180,
-  "kept": 63
+  "at": "2026-12-06 19:52 UTC",
+  "companies": 23,
+  "error_sample": [],
+  "errors": 0,
+  "fetched": 129,
+  "kept": 37
  },
  "news:newsroom": {
-  "at": "2026-12-05 19:52 UTC",
+  "at": "2026-12-06 19:52 UTC",
   "companies": 0,
   "error_sample": [],
   "errors": 0,
@@ -43,7 +41,7 @@
   "kept": 0
  },
  "sec": {
-  "at": "2026-12-05 19:47 UTC",
+  "at": "2026-12-06 19:47 UTC",
   "companies": 9,
   "error_sample": [],
   "errors": 0,
