@@ -265,3 +265,12 @@ tr.tot td{font-weight:600}
   table.mtbl.stack tr.grp th>span{position:static}
   table.mtbl.stack td.nm{min-width:0}
 }
+
+/* Powders grade table: room for notes and source so rows stay short; units keep their case under uppercase headers. */
+@media (min-width:601px){
+  .ptbl{min-width:1480px}
+  .ptbl td.pnote{min-width:230px}
+  .ptbl td.msrc{min-width:190px}
+  .ptbl td.nm{z-index:2;box-shadow:1px 0 0 var(--line)}
+}
+th .nt{text-transform:none}

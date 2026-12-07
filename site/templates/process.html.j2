@@ -45,6 +45,12 @@
 <p class="sub">Data sheet tensile, modulus, elongation, and heat deflection values: <a href="materials.html?p={{ p.id }}">plot these grades</a>.</p></section>
 {% endif %}
 
+{% if powder_grades %}
+<section style="display:grid;gap:10px"><h2>Powders</h2>
+<p>{% for m in powder_grades|sort(attribute="grade") %}<a href="powders.html#p-{{ m.id }}">{{ m.grade }}</a> <span class="sub">({{ m.seller }})</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+<p class="sub">Particle size, bulk density, melting point, refresh ratio, and price from vendor sheets, plus how powders are made and who supplies them: <a href="powders.html">powders page</a>.</p></section>
+{% endif %}
+
 <section style="display:grid;gap:10px"><h2>Closest alternatives</h2>
 <div class="results">{% for a in alternatives %}<a class="res" href="{{ a.id }}.html" style="grid-template-columns:minmax(0,1fr)"><span><span class="nm">{{ a.name }}</span><div class="why">{{ a.diff }}</div></span></a>{% endfor %}</div></section>
 

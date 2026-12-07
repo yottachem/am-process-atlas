@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from atlas.load import CAPABILITIES, GRADE_CLASSES, GRADE_USES, MATERIAL_CLASSES, MATERIAL_FIELDS, MATURITY, load
+from atlas.load import (CAPABILITIES, GRADE_CLASSES, GRADE_USES, MATERIAL_CLASSES, MATERIAL_FIELDS, MATURITY, POWDER_CLASSES,
+                        POWDER_FIELDS, POWDER_PROCESSES, load)
 
 D = load()
 GATE = os.environ.get("LAUNCH_GATE") == "1"
@@ -126,6 +127,9 @@ def test_build_smoke(tmp_path, monkeypatch):
         assert (tmp_path / f).exists(), f
     import xml.etree.ElementTree as ET
     assert ET.parse(tmp_path / "events.xml").getroot().find("channel/title") is not None
+    pw = (tmp_path / "powders.html").read_text()
+    assert all(f'id="p-{m["id"]}"' in pw for m in ref["powders"] if m["available"])
+    assert (tmp_path / "powders.csv").exists() and "powders.html" in (tmp_path / "sitemap.xml").read_text()
     land = (tmp_path / "landscape.html").read_text()
     assert all(f'href="{p["id"]}.html"' in land for p in ref["processes"])
     assert "Open review flags" not in (tmp_path / "sla.html").read_text()
@@ -212,3 +216,53 @@ def test_material_ids_unique():
     ids = [m["id"] for m in D["materials"]]
     assert len(ids) == len(set(ids))
     assert len(D["materials"][0]) - 2 == len(MATERIAL_FIELDS) + 14, "materials.csv columns changed; update the loader and tests (minus values, available)"
+
+
+# Plausible bounds per powder field, to catch unit slips (kg/m3 typed as g/cm3, a refresh typed as a fraction).
+POWDER_BOUNDS = {"d10": (1, 200), "d50": (5, 250), "d90": (10, 400), "bulk_density": (0.2, 1.5), "tm": (100, 400),
+                 "refresh": (0, 100), "moisture": (0, 5), "price": (10, 100000), "price_kg": (0.5, 1000)}
+
+
+@pytest.mark.parametrize("m", D["powders"], ids=lambda m: m["id"])
+def test_powder(m):
+    import datetime
+    assert m["process"] in POWDER_PROCESSES and m["process"] in D["process_by_id"], m["process"]
+    assert m["status"] in ("", "unavailable")
+    datetime.date.fromisoformat(m["as_of"])
+    if not m["available"]:
+        assert m["grade"] and m["seller"] and m["note"], "unavailable rows say why"
+        assert not any(m["values"].values()) and not m["tds_url"], "unavailable rows carry no values or source"
+        return
+    assert m["class"] in POWDER_CLASSES and m["grade"] and m["seller"] and m["base"] and m["doc"]
+    assert m["tds_url"].startswith("https://") and not any(h in m["tds_url"] for h in THIRD_PARTY), "vendor-hosted pages only"
+    vals = {k: v for k, v in m["values"].items() if v}
+    assert vals, "at least one value"
+    for k, v in vals.items():
+        lo, hi = POWDER_BOUNDS[k]
+        assert v["lo"] <= v["hi"] and lo <= v["lo"] and v["hi"] <= hi, (k, v)
+    if m["values"]["d50"]:
+        assert m["size_basis"] in ("D50", "Mean") and m["size_method"], "size says what it is and how it was measured"
+    if m["values"]["d10"] or m["values"]["d90"]:
+        assert m["size_basis"] == "D50"
+    assert bool(m["values"]["bulk_density"]) == bool(m["bd_method"])
+    assert bool(m["values"]["tm"]) == bool(m["dsc_method"])
+    has_price = [bool(m[k]) for k in ("price", "price_kg", "currency", "price_url")]
+    assert all(has_price) or not any(has_price), "a price carries pack size, currency, and its store page"
+
+
+def test_powder_ids_unique():
+    ids = [m["id"] for m in D["powders"]]
+    assert len(ids) == len(set(ids))
+
+
+def test_powder_content():
+    pw = D["powder"]
+    for sec in ("properties", "aging", "safety"):
+        for item in pw[sec]:
+            assert item["src"]["url"].startswith("https://"), (sec, item)
+    for r in pw["routes"]:
+        assert r["refs"] and all(x["url"].startswith("https://") for x in r["refs"]), r["name"]
+    for s in pw["supply"] + pw["market_events"] + pw["standards"]:
+        assert s["url"].startswith("https://"), s
+    for w in pw["window"]["rows"]:
+        assert 0 < w["tm_onset"] - w["tc_onset"] < 60, w

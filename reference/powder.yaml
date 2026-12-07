@@ -1,0 +1,180 @@
+# Powder section content: polymer powder bed fusion (SLS, high-temperature SLS, MJF, HSS/SAF).
+# Every item cites a source that was opened. "via" names the review a value was read in when the original was not opened.
+# Grade-level values live in powders.csv.
+
+sources:
+  lupone2022: {title: "Polymer powder bed fusion review (Lupone et al.)", publisher: "Materials 15(1):183, 2022", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8746045/"}
+  kusoglu2021: {title: "Top 100 cited laser PBF polymer papers (Kusoglu et al.)", publisher: "Materials 14(5):1169, 2021", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7958861/"}
+  martynkova2021: {title: "PA12 powder states for SLS (Martynkova et al.)", publisher: "Polymers 13(5):810, 2021", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7961997/"}
+  zhao2018: {title: "Crystallization kinetics of PA12 in laser sintering (Zhao, Wudy, Drummer)", publisher: "Polymers 10(2):168, 2018", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6415035/"}
+  benedetti2022: {title: "PEKK laser sintering (Benedetti et al.)", publisher: "Frontiers in Manufacturing Technology 2:964450, 2022", url: "https://doi.org/10.3389/fmtec.2022.964450"}
+  cholewa2023: {title: "Analysis of flow additives in laser-based PBF of polymers (Cholewa, Jaksch, Drummer)", publisher: "Solid Freeform Fabrication Symposium, 2023", url: "https://utw10945.utweb.utexas.edu/sites/default/files/2023/002%20AnalysisofFlowAdditivesinLaserBasedPowderBedFusionofPolymersImplicationsforFlowBehav.pdf"}
+  ziegelmeier2013: {title: "Characterizing the bulk and flow behaviour of LS polymer powders (Ziegelmeier et al.)", publisher: "Solid Freeform Fabrication Symposium, 2013", url: "https://utw10945.utweb.utexas.edu/Manuscripts/2013/2013-28-Ziegelmeier.pdf"}
+  guo2024: {title: "Powder flowability in polymer PBF (Guo and Moudgil)", publisher: "KONA Powder and Particle Journal 41:26-41, 2024", url: "https://doi.org/10.14356/kona.2024012"}
+  yuan2011: {title: "Thermal conductivity of PA12 powder (Yuan, Bourell, Diller)", publisher: "Solid Freeform Fabrication Symposium, 2011", url: "https://utw10945.utweb.utexas.edu/Manuscripts/2011/2011-32-Yuan.pdf"}
+  gomes2022: {title: "On the reuse of SLS polyamide 12 powder (Gomes et al.)", publisher: "Materials 15(16):5486, 2022", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9410229/"}
+  pandelidi2023: {title: "Aging of PA11 powder (Pandelidi et al.)", publisher: "Polymers 15(10):2395, 2023", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10222145/"}
+  vendittoli2025: {title: "PA12 reuse on a desktop SLS printer (Vendittoli et al.)", publisher: "Scientific Reports 15:34114, 2025", url: "https://doi.org/10.1038/s41598-025-20280-7"}
+  dotchev2009: {title: "Recycling of polyamide 12 based powders in the laser sintering process (Dotchev and Yusoff)", publisher: "Rapid Prototyping Journal 15(3):192-203, 2009", url: "https://doi.org/10.1108/13552540910960299"}
+  runstrom2021: {title: "Exposure in polymer powder bed fusion facilities (Runström Eden et al.)", publisher: "Annals of Work Exposures and Health 66(2):163-177, 2021", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8855698"}
+  hp_materials: {title: "HP 3D printing plastic materials: reusability", publisher: "HP", url: "https://www.hp.com/us-en/printers/3d-printers/high-reusability-3d-printing-plastic-materials.html"}
+  formlabs_refresh: {title: "Refresh rate in SLS 3D printing", publisher: "Formlabs", url: "https://formlabs.com/blog/refresh-rate-sls-3d-printing/"}
+  arkema_pa11_lca: {title: "Reduction of the carbon footprint of polyamide 11", publisher: "Arkema, 2024-10-10", url: "https://www.arkema.com/usa/en/media/news/global/csr/2024/20241010-reduction-carbon-footprint-polyamide-11/"}
+  evonik_vestosint: {title: "VESTOSINT", publisher: "Evonik", url: "https://www.evonik.com/en/company/businesslines/hp/polyamides/vestosint.html"}
+  arkema_orgasol: {title: "Orgasol", publisher: "Arkema", url: "https://www.arkema.com/global/en/products/product-finder/product/technicalpolymers/rilsan-family-products/orgasol-industrial/"}
+  ethz_pbt: {title: "PBT powder by melt emulsification (ETH Zurich)", publisher: "ETH Research Collection", url: "https://www.research-collection.ethz.ch/handle/20.500.11850/338781"}
+
+# Sintering window: melt onset and crystallization onset by DSC on the same four PA12 powder states (one study, one method).
+window:
+  source: martynkova2021
+  rows:
+    - {label: "Fresh", tm_onset: 178.0, tc_onset: 158.6}
+    - {label: "Scrap", tm_onset: 179.7, tc_onset: 156.4}
+    - {label: "Recycled", tm_onset: 178.7, tc_onset: 159.3}
+    - {label: "Renewed", tm_onset: 176.9, tc_onset: 159.8}
+
+properties:
+  - property: "Sintering window"
+    value: "Mean 23 °C across 32 powders, from 11 °C (PA11) to 37 °C (PA6)"
+    why: "The bed is held between crystallization and melting, so loose powder stays solid while fused layers stay molten and do not curl."
+    src: kusoglu2021
+  - property: "Bed temperature"
+    value: "PA12 168-172 °C; PEKK 292 °C (melting near 300 °C)"
+    why: "A few degrees below the melt onset. PA12 crystallization onset rises from 156 °C at 20 K/min to 170 °C at 0.2 K/min, so DSC at 10-20 K/min is only a screen."
+    src: zhao2018
+    src2: benedetti2022
+  - property: "Particle size"
+    value: "Working envelope D10 about 33, D50 about 65, D90 about 108 µm (100-paper aggregate)"
+    why: "Below about 20 µm powder clumps and will not spread; above about 100 µm parts are rough and porous."
+    src: kusoglu2021
+  - property: "Particle shape"
+    value: "PA 2200 sphericity 0.89; cryo-milled TPU 0.86 before fines removal"
+    why: "Round particles flow and pack; angular milled powder needs fines removed, rounding, or a flow aid."
+    src: ziegelmeier2013
+  - property: "Flow (Hausner ratio)"
+    value: "Below 1.25 flows well, above 1.4 is cohesive; new PA12 1.15, used PA12 1.23"
+    why: "Tapped over loose density. A cheap first screen of recoating quality."
+    src: guo2024
+  - property: "Melt viscosity"
+    value: "Virgin PA12 390 Pa·s; used powder 5,095 Pa·s"
+    why: "Low viscosity lets particles coalesce. Aged powder fuses slowly, giving porosity and orange-peel surfaces."
+    src: lupone2022
+    via: "Haworth et al."
+  - property: "Laser absorption"
+    value: "Polymers absorb 73-94% at 10.6 µm (CO2) but reflect over 90% at 1.06 µm"
+    why: "CO2 lasers suit neat powders; fiber and diode lasers need an absorber such as carbon black. MJF and HSS print an absorbing agent instead."
+    src: lupone2022
+    via: "Tolochko et al."
+  - property: "Flow aid"
+    value: "Fumed silica or alumina at about 0.05-0.1 wt%; no change in melting or crystallization"
+    why: "A small dose spaces particles apart; the effect plateaus, and too much forms aggregates."
+    src: cholewa2023
+  - property: "Thermal conductivity"
+    value: "PA12 powder about 0.1 W/m·K; sintered PA12 0.26 W/m·K"
+    why: "The insulating bed holds heat, so parts cool slowly; packing density raises conductivity."
+    src: yuan2011
+
+routes:
+  - name: "Precipitation from solution"
+    how: "Dissolve PA12 in hot ethanol under pressure, cool to nucleate, then precipitate."
+    particle: "Near-spherical, narrow size distribution"
+    polymers: "PA12"
+    tradeoff: "Batch pressure process with solvent recovery; tunable size and high crystallinity"
+    who: "Evonik VESTOSINT (Evonik describes dissolution and precipitation)"
+    refs:
+      - {title: "US4334056 (Hüls, 1979)", url: "https://patents.google.com/patent/US4334056"}
+      - {title: "US5932687 (Hüls, 1997)", url: "https://patents.google.com/patent/US5932687"}
+      - {title: "US6245281 nylon-12 for SLS (Hüls, 1997)", url: "https://patents.google.com/patent/US6245281B1/en"}
+      - {src: evonik_vestosint}
+  - name: "Polymerization directly to powder"
+    how: "Polymerize lactam in a hydrocarbon solvent that dissolves the monomer but not the polymer, so particles form in the reactor."
+    particle: "Spheroidal, porous, size set in the reactor (15-150 µm)"
+    polymers: "PA12, PA6, copolyamides"
+    tradeoff: "No grinding; needs dry lactam, catalyst, and solvent handling"
+    who: "Arkema Orgasol (Arkema describes direct polymerization)"
+    refs:
+      - {title: "US8124686 (Arkema, 2004)", url: "https://patents.google.com/patent/US8124686"}
+      - {title: "US8287950 (Arkema, 2004)", url: "https://patents.google.com/patent/US8287950"}
+      - {src: arkema_orgasol}
+  - name: "Cryogenic grinding"
+    how: "Embrittle the polymer with liquid nitrogen, mill it, then classify by size."
+    particle: "Angular, with fines"
+    polymers: "TPU, PEEK, PEKK, PP, PBT"
+    tradeoff: "Works for almost any thermoplastic; poorer flow and broader distribution, fines lost in classification"
+    who: "PEKK powder patents from Solvay (now Syensqo) and Hexcel"
+    refs:
+      - {title: "US11851526 PEKK powder (Solvay, 2017)", url: "https://patents.google.com/patent/US11851526"}
+      - {title: "US10619032 polymer powder (Hexcel, 2018)", url: "https://patents.google.com/patent/US10619032"}
+  - name: "Melt emulsion"
+    how: "Melt-blend the polymer with an immiscible carrier such as PEG, shear it into droplets, cool, then wash the carrier out."
+    particle: "Spherical, broad distribution"
+    polymers: "PA6, PA12, PBT, PP, TPU"
+    tradeoff: "Spheres from polymers that cannot be precipitated; needs classification and carrier recovery, and can degrade the polymer (PBT window narrowed 7.6 °C)"
+    who: "Xerox patents; academic PBT work"
+    refs:
+      - {title: "US11866552 polyamide particles (Xerox, 2019)", url: "https://patents.google.com/patent/US11866552"}
+      - {title: "US12157260 melt emulsion extrusion (Xerox, 2019)", url: "https://patents.google.com/patent/US12157260"}
+      - {src: ethz_pbt}
+  - name: "Post-treatment"
+    how: "Sieve and classify, round angular particles with heat, anneal to raise crystallinity, dry-blend fillers, coat with fumed silica, add stabilizers or absorbers."
+    particle: "Rounder, flowable; fillers can segregate"
+    polymers: "All, especially ground powders"
+    tradeoff: "Fixes the flow and bulk density of ground powder and raises crystallinity; rounding can agglomerate particles, fillers can segregate, and silica must stay at low loadings"
+    who: "Patents from Degussa (now Evonik), Arkema, Xeikon"
+    refs:
+      - {title: "US7211615 flowability with silica (Degussa, 2002)", url: "https://patents.google.com/patent/US7211615"}
+      - {title: "US10882215 PEKK powder heat treatment (Arkema, 2015)", url: "https://patents.google.com/patent/US10882215"}
+      - {title: "US6264861 rounded particles (Xeikon, 1998)", url: "https://patents.google.com/patent/US6264861"}
+
+supply:
+  - {producer: "Evonik", product: "Stratasys SAF PA12 Powered by Evonik", evidence: "Product name on Stratasys's catalog page", url: "https://www.stratasys.com/en/materials/materials-catalog/saf-materials/saf-pa12-powered-by-evonik/", date: "2026"}
+  - {producer: "Advanced Laser Materials (EOS)", product: "Stratasys SAF PA12 for the H350", evidence: "Named first PA12 powder supplier for the H350", url: "https://www.digitalengineering247.com/article/13-validated-materials-and-open-material-options-available-from-stratasys/products", date: "2022-11-10"}
+  - {producer: "Arkema", product: "ALM PA11 powders (EOS)", evidence: "Rilsan PA11 powders produced by Arkema", url: "https://www.arkema.com/usa/en/media/news/global/products/2021/20211116-arkema-and-eos-lanch-a-carbon-neutral-impact-powder", date: "2021-11-16"}
+  - {producer: "Arkema", product: "Stratasys High Yield PA11", evidence: "Arkema lists it as a bio-sourced powder based on Rilsan PA11", url: "https://hpp.arkema.com/en/markets-and-applications/3d-printing/partners", date: "undated"}
+  - {producer: "Arkema", product: "EOS Kepstan PEKK powders", evidence: "Partnership with EOS led to PEKK powders", url: "https://hpp.arkema.com/en/markets-and-applications/3d-printing/partners", date: "undated"}
+  - {producer: "Evonik", product: "HP TPA elastomer powder for MJF", evidence: "Developed with HP; sold exclusively through HP", url: "https://www.hp.com/us-en/newsroom/press-releases/2020/hp-evonik-tpa-elastomer.html", date: "2020-10-27"}
+  - {producer: "Evonik", product: "LEHVOSS LUVOSINT PA613", evidence: "LEHVOSS formulations built on Evonik PA613", url: "https://www.evonik.com/en/news/press-releases/2023/09/evonik-and-lehvoss-form-strategic-partnership-for-industrial-3d-.html", date: "2023-09-07"}
+  - {producer: "EMS-GRILTECH", product: "3D Systems DuraForm PAx Natural", evidence: "3D Systems is exclusive distributor; works on any SLS machine", url: "https://3dprint.com/292392/swiss-ems-group-picks-3d-systems-for-new-nylon-3d-printing-material/", date: "2022-06-30"}
+
+market_events:
+  - {date: "2018-02-16", event: "Evonik opens a PA12 powder plant in Marl, raising its yearly PA12 powder output by 50%", url: "https://www.chemeurope.com/en/news/1153506/evonik-opens-new-polyamide-12-powder-plant-in-marl.html"}
+  - {date: "2019-10", event: "Arkema starts a new Orgasol PA12 powder line in Mont, France, raising capacity by more than 50%", url: "https://chemanager-online.com/en/news/arkema-starts-new-pa-12-powder-plant"}
+  - {date: "2023-04-05", event: "Stratasys completes its acquisition of Covestro's additive materials business", url: "https://investors.stratasys.com/news-events/press-releases/detail/813/stratasys-completes-acquisition-of-covestros-additive"}
+  - {date: "2024-05-08", event: "Sintratec ceases operations", url: "https://www.tctmagazine.com/sls-3d-printing-firm-sintratec-shuts-down/"}
+  - {date: "2024-11-26", event: "Forward AM (formerly BASF 3D Printing Solutions) announces insolvency", url: "https://www.tctmagazine.com/forward-am-files-for-insolvency-what-happens-next/"}
+  - {date: "2025-05-16", event: "Stratasys acquires Forward AM's key assets and operations", url: "https://www.tctmagazine.com/stratasys-acquires-forward-am-technologies-assets/"}
+
+aging:
+  - fact: "Held near the melt for hours, unsintered PA12 post-condenses: chains lengthen, melt viscosity rises, and coalescence slows. In the presence of oxygen, chain scission and yellowing compete."
+    src: pandelidi2023
+  - fact: "Melt flow rate is a fast, cheap indicator of powder age; powder at the top and edges of a build ages differently from the center."
+    src: dotchev2009
+  - fact: "With no fresh powder added over 12 cycles, PA12 crystallinity fell from about 43% to 36% and vertical tensile strength from 21.9 to 17.9 MPa by cycle 6; smooth surfaces became nearly impossible after 6 cycles."
+    src: gomes2022
+  - fact: "On a desktop printer, five reuses of PA12 cut tensile strength from 65.3 to 42.2 MPa."
+    src: vendittoli2025
+  - fact: "HP states surplus-powder reusability of up to 70-90% depending on the grade. Reusability is a different measure from the minimum fresh-powder share most other vendors publish (mostly 20-50% in the table above)."
+    src: hp_materials
+  - fact: "Formlabs gives per-grade refresh rates and recommends nitrogen for Nylon 11 and white PA12 to limit oxidation."
+    src: formlabs_refresh
+  - fact: "Arkema reports 1.3 kg CO2e per kg for Rilsan PA11 resin from January 2025, about 80% below fossil polyamides; powder-grade figures are not stated."
+    src: arkema_pa11_lca
+
+standards:
+  - {number: "ISO/ASTM 52900:2021", title: "Additive manufacturing: general principles, fundamentals and vocabulary", use: "Process names and terms", url: "https://committee.iso.org/standard/74514.html"}
+  - {number: "ISO/ASTM 52925:2022", title: "Additive manufacturing of polymers: feedstock materials: qualification of materials for laser-based powder bed fusion of parts", use: "Qualifying a polymer powder for laser PBF", url: "https://committee.iso.org/standard/76910.html"}
+  - {number: "ISO/ASTM 52924:2023", title: "Additive manufacturing of polymers: qualification principles: classification of part properties", use: "Part property classes for PBF and material extrusion parts", url: "https://committee.iso.org/standard/76909.html"}
+  - {number: "ASTM F3091/F3091M", title: "Standard specification for powder bed fusion of plastic materials", use: "Part integrity requirements for unfilled and filled PBF plastics", url: "https://store.astm.org/f3091_f3091m-14r21.html"}
+  - {number: "VDI 3405 Part 1.1 (2018)", title: "Laser sintering of polymer parts: qualification of materials", use: "Powder certificate contents, sampling of new, mixed and used powder, size, melt behaviour, MVR, Hausner ratio, moisture", url: "https://vdi.de/en/home/vdi-standards/details/vdi-3405-blatt-11-additive-manufacturing-processes-laser-sintering-of-polymer-parts-qualification-of-materials"}
+  - {number: "ISO 11357-1:2023", title: "Plastics: differential scanning calorimetry (DSC): general principles", use: "Melting and crystallization temperatures, sintering window", url: "https://committee.iso.org/standard/83904.html"}
+  - {number: "ISO 1133-1:2022", title: "Plastics: melt mass-flow rate (MFR) and melt volume-flow rate (MVR) of thermoplastics", use: "Powder age and lot control", url: "https://committee.iso.org/standard/83905.html"}
+  - {number: "ISO 13320:2020", title: "Particle size analysis: laser diffraction methods", use: "D10, D50, D90", url: "https://committee.iso.org/standard/69111.html"}
+safety:
+  - fact: "PA12 powder is a combustible dust. Sinterit PA12 Smooth measured a maximum explosion pressure of 6.78 bar and Kst of 112.2 bar·m/s; dispersed dust ignited at 450 °C."
+    src: {title: "Determination of fire parameters of polyamide 12 powder for additive technologies", publisher: "Polymers 13(17):3014, 2021", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8434556/"}
+  - fact: "A second study measured Kst of 116.6 bar·m/s for PA12 and 97.1 for UHMW polyethylene."
+    src: {title: "Fire and explosion characteristics of polymer powders used in engineering production technologies", publisher: "Polymers 15(21):4203, 2023", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10650339/"}
+  - fact: "EOS's PA 2200 safety data sheet gives an ignition temperature of 450 °C, a minimum ignition energy of 100-300 mJ (with inductance), and a lower explosion limit of 30 g/m³."
+    src: {title: "PA 2200 safety data sheet, version 4.2.0", publisher: "EOS, 2024-01-31", url: "https://www.eos.info/var/assets/11_safety-data-sheets/Polymer%20Safety%20Data%20Sheets/PA2200%20Safety%20data%20sheet%20EN.pdf"}
+  - fact: "In PA12 and PP laser sintering facilities, inhalable dust ranged 0.1-1.9 mg/m³ (median 0.2) and respirable dust was below detection; exposure peaked during depowdering and sanding."
+    src: runstrom2021

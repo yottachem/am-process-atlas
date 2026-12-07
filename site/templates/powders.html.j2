@@ -1,0 +1,88 @@
+{% extends "base.html.j2" %}
+{% macro cite(s) %}<a href="{{ s.url }}" rel="noopener">{{ s.title }}</a> <span class="sub">({{ s.publisher }})</span>{% endmacro %}
+{% block title %}Polymer powders for powder bed fusion{% endblock %}
+{% block description %}What makes a polymer powder printable by SLS, MJF, and HSS: particle size, bulk density, melting point, refresh ratio, and price for {{ pgrades|length }} grades from vendor data sheets, plus how powders are made, who supplies whom, aging, standards, and dust safety.{% endblock %}
+{% block body %}
+<div style="display:grid;gap:26px">
+<header class="head"><h1>Polymer powders</h1>
+<p class="lede">The powder is half the process in selective laser sintering, high-temperature SLS, Multi Jet Fusion, and high speed sintering. This page covers what makes a powder printable, {{ pgrades|length }} commercial grades read from vendor data sheets, how powders are made, who makes whose powder, aging and refresh, qualification standards, and dust safety.</p>
+<nav class="sub" aria-label="On this page"><a href="#printable">What makes a powder printable</a> · <a href="#grades">Grades</a> · <a href="#made">How powders are made</a> · <a href="#supply">Who makes whose powder</a> · <a href="#aging">Aging and refresh</a> · <a href="#standards">Qualification standards</a> · <a href="#safety">Dust safety</a></nav></header>
+
+<section id="printable" style="display:grid;gap:12px"><h2>What makes a powder printable</h2>
+<p class="prose" style="max-width:76ch">The bed is held just below the melting point. Loose powder must stay solid while each fused layer stays molten long enough to merge with the next, without crystallizing and curling. That narrow thermal margin, plus powder that spreads in thin, dense layers, is why the polymer list is short and polyamide 12 still dominates.</p>
+
+<figure class="panel" style="margin:0;display:grid;gap:8px;max-width:680px;min-width:0">
+<figcaption><b>Sintering window of one PA12 powder in four states</b><div class="sub">Crystallization onset to melting onset by DSC, °C. Width of the window in bold. One study, one method; the window is a screen, not a process setting.</div></figcaption>
+<svg viewBox="0 0 {{ pchart.w }} {{ pchart.h }}" role="img" aria-label="Range bars: sintering window of PA12 powder, fresh, scrap, recycled and renewed" style="width:100%;height:auto">
+{% for t in pchart.ticks %}<line x1="{{ t.x }}" x2="{{ t.x }}" y1="{{ pchart.top - 4 }}" y2="{{ pchart.axis_y }}" stroke="var(--line)" stroke-width="1"/>
+<text x="{{ t.x }}" y="{{ pchart.axis_y + 16 }}" text-anchor="middle" font-size="11" fill="var(--ink-3)" font-family="var(--f-mono)">{{ t.t }}</text>{% endfor %}
+{% for b in pchart.bars %}<g><title>{{ b.label }}: crystallization onset {{ b.tc }} °C, melting onset {{ b.tm }} °C, window {{ b.width }} °C</title>
+<rect x="{{ pchart.left - 90 }}" y="{{ b.y - 15 }}" width="{{ pchart.w - pchart.left + 90 }}" height="30" fill="transparent"/>
+<text x="{{ pchart.left - 12 }}" y="{{ b.y + 4 }}" text-anchor="end" font-size="13" fill="var(--ink-2)">{{ b.label }}</text>
+<rect x="{{ b.x1 }}" y="{{ b.y - 6 }}" width="{{ (b.x2 - b.x1)|round(1) }}" height="12" rx="4" fill="var(--accent)"/>
+<text x="{{ b.x2 + 8 }}" y="{{ b.y + 4 }}" font-size="12" fill="var(--ink)" font-weight="600">{{ b.width }}</text></g>{% endfor %}
+</svg>
+<p class="sub">Source: {{ cite(pw.window.source) }}. Across 32 powders in the 100 most-cited laser PBF papers the window averages 23 °C, from 11 °C (PA11) to 37 °C (PA6).</p>
+<details style="min-width:0"><summary class="sub">Table view</summary><div class="tframe"><table class="stack"><thead><tr><th>State</th><th>Crystallization onset, °C</th><th>Melting onset, °C</th><th>Window, °C</th></tr></thead>
+{% for w in pw.window.rows %}<tr><td class="nm" style="font-weight:600">{{ w.label }}</td><td class="band" data-label="Crystallization onset, °C">{{ w.tc_onset }}</td><td class="band" data-label="Melting onset, °C">{{ w.tm_onset }}</td><td class="band" data-label="Window, °C">{{ w.width }}</td></tr>{% endfor %}</table></div></details>
+</figure>
+
+<div class="tframe"><table class="stack"><thead><tr><th>Property</th><th>Typical value</th><th>Why it matters</th><th>Source</th></tr></thead>
+{% for p in pw.properties %}<tr><td class="nm" style="font-weight:600">{{ p.property }}</td><td data-label="Typical value">{{ p.value }}</td><td data-label="Why it matters">{{ p.why }}</td>
+<td data-label="Source">{{ cite(p.src) }}{% if p.via %} <span class="sub">citing {{ p.via }}</span>{% endif %}{% if p.src2 %}; {{ cite(p.src2) }}{% endif %}</td></tr>{% endfor %}</table></div>
+</section>
+
+<section id="grades" style="display:grid;gap:10px"><h2>Grades</h2>
+<div class="caveat"><b>Powder values are not directly comparable across vendors.</b> Melting points depend on the DSC heating rate and whether the first or second heat is reported; size may be a median (D50) or a mean, by laser diffraction or image analysis; refresh is the minimum share of fresh powder the vendor recommends. The method is shown beside each value. A dash means the vendor's sheet does not state it.</div>
+<div class="tframe"><table class="mtbl ptbl stack"><thead><tr><th>Grade</th><th>Process</th><th>Size, <span class="nt">µm</span></th><th>Bulk density, <span class="nt">g/cm³</span></th><th>Melting point, °C</th><th>Min. fresh powder, %</th><th>Atmosphere</th><th>List price</th><th>Notes</th><th>Source</th></tr></thead>
+{% for g in pbases %}<tbody><tr class="grp"><th colspan="10"><span>{{ g.label }} <span class="sub">{{ g.rows|length }} grades</span></span></th></tr>
+{% for m in g.rows %}<tr id="p-{{ m.id }}">
+<td class="nm">{{ m.grade }}<div class="sub">{{ m.seller }} · {{ m.base }}{% if m.filler %} · {{ m.filler }}{% endif %}</div></td>
+<td data-label="Process" style="white-space:nowrap"><a href="{{ m.process }}.html" title="{{ process_names[m.process] }}">{{ short_names[m.process] }}</a></td>
+<td class="band" data-label="Particle size, microns">{% if m.values.d50 %}{% if m.values.d10 %}{{ m.d10 }} / {% endif %}{{ m.d50 }}{% if m.values.d90 %} / {{ m.d90 }}{% endif %}<div class="sub">{% if m.values.d10 %}D10 / D50 / D90{% else %}{{ m.size_basis }}{% endif %}, {{ m.size_method }}</div>{% else %}–{% endif %}</td>
+<td class="band" data-label="Bulk density">{{ pcell(m, "bulk_density") }}{% if m.bd_method %}<div class="sub">{{ m.bd_method }}</div>{% endif %}</td>
+<td class="band" data-label="Melting point">{{ pcell(m, "tm") }}{% if m.values.tm %}<div class="sub">{{ m.dsc_method }}</div>{% endif %}</td>
+<td class="band" data-label="Min. fresh %">{{ pcell(m, "refresh") }}</td>
+<td data-label="Atmosphere">{{ m.atmosphere or "–" }}</td>
+<td class="band" data-label="List price">{% if m.per_kg %}{{ m.currency }} {{ m.price }} / {{ m.price_kg }} kg<div class="sub">about {{ m.per_kg }}/kg, <a href="{{ m.price_url }}" rel="noopener">store</a></div>{% else %}–{% endif %}</td>
+<td data-label="Notes" class="sub pnote">{% if m.moisture %}Moisture {{ m.moisture }}%. {% endif %}{{ m.note }}</td>
+<td class="msrc" data-label="Source"><a href="{{ m.tds_url }}" rel="noopener">{{ m.doc }}</a></td></tr>
+{% endfor %}</tbody>{% endfor %}</table></div>
+{% if punavailable %}<p class="sub">Not listed with values: {% for m in punavailable %}{{ m.grade }} ({{ m.seller }}){% if not loop.last %}, {% endif %}{% endfor %}. No vendor-hosted data sheet was found for these grades; copies hosted by resellers or service bureaus are not used.</p>{% endif %}
+<p class="sub">Read from vendor pages on {{ pgrades|map(attribute="as_of")|max }}. List prices are the vendor's own store price before tax and volume discounts; most powder vendors do not publish one. Download: <a href="powders.csv">powders.csv</a>. Printed-part properties for many of these grades are in the <a href="materials.html">materials explorer</a>.</p>
+</section>
+
+<section id="made" style="display:grid;gap:10px"><h2>How powders are made</h2>
+<p class="prose" style="max-width:76ch">Most polymers are made as pellets. Turning them into round, narrowly sized particles is a separate, specialized step, and the route sets the particle shape, the size spread, and which companies can supply a grade.</p>
+<div class="tframe"><table class="stack"><thead><tr><th>Route</th><th>How it works</th><th>Particles</th><th>Polymers</th><th>Trade-off</th><th>Who (as sourced)</th><th>Sources</th></tr></thead>
+{% for r in pw.routes %}<tr><td class="nm" style="font-weight:600">{{ r.name }}</td><td data-label="How it works">{{ r.how }}</td><td data-label="Particles">{{ r.particle }}</td><td data-label="Polymers">{{ r.polymers }}</td><td data-label="Trade-off">{{ r.tradeoff }}</td><td data-label="Who">{{ r.who }}</td>
+<td data-label="Sources">{% for x in r.refs %}<a href="{{ x.url }}" rel="noopener">{{ x.title }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>{% endfor %}</table></div>
+<p class="sub">Patents show a route exists and who filed it; they do not show which route a given commercial grade uses today unless the vendor says so.</p>
+</section>
+
+<section id="supply" style="display:grid;gap:10px"><h2>Who makes whose powder</h2>
+<p class="prose" style="max-width:76ch">Printer makers often sell powders made by chemical companies. Only links stated publicly by one of the parties or reported by trade press are listed; most printer makers do not name their powder supplier.</p>
+<div class="tframe"><table class="stack"><thead><tr><th>Producer</th><th>Product</th><th>Evidence</th><th>Date</th></tr></thead>
+{% for s in pw.supply %}<tr><td class="nm" style="font-weight:600">{{ s.producer }}</td><td data-label="Product">{{ s.product }}</td><td data-label="Evidence"><a href="{{ s.url }}" rel="noopener">{{ s.evidence }}</a></td><td class="band" data-label="Date">{{ s.date }}</td></tr>{% endfor %}</table></div>
+<h3>Capacity and ownership changes</h3>
+<ul class="prose">{% for e in pw.market_events %}<li><span class="band">{{ e.date }}</span>: <a href="{{ e.url }}" rel="noopener">{{ e.event }}</a></li>{% endfor %}</ul>
+<p class="sub">Later launches, acquisitions, and exits are tracked on the <a href="events.html">events page</a>.</p>
+</section>
+
+<section id="aging" style="display:grid;gap:10px"><h2>Aging and refresh</h2>
+<p class="prose" style="max-width:76ch">Unsintered powder spends hours near its melting point, so it changes with every build. Vendors manage this by mixing used powder with a minimum share of fresh powder, the refresh ratio, which is why the ratio is as much a property of the material as of the printer.</p>
+<ul class="prose">{% for a in pw.aging %}<li>{{ a.fact }} <span class="sub">({{ cite(a.src) }})</span></li>{% endfor %}</ul>
+</section>
+
+<section id="standards" style="display:grid;gap:10px"><h2>Qualification standards and test methods</h2>
+<div class="tframe"><table class="stack"><thead><tr><th>Standard</th><th>Title</th><th>Used for</th></tr></thead>
+{% for s in pw.standards %}<tr><td class="nm" style="font-weight:600"><a href="{{ s.url }}" rel="noopener">{{ s.number }}</a></td><td data-label="Title">{{ s.title }}</td><td data-label="Used for">{{ s.use }}</td></tr>{% endfor %}</table></div>
+<p class="sub">Standard texts are sold by their publishers; links go to catalog pages. SAE AMS 7100 and 7101, sometimes cited for polymer AM, cover material extrusion (filament), not powder bed fusion.</p>
+</section>
+
+<section id="safety" style="display:grid;gap:10px"><h2>Dust safety</h2>
+<ul class="prose">{% for f in pw.safety %}<li>{{ f.fact }} <span class="sub">({{ cite(f.src) }})</span></li>{% endfor %}</ul>
+<p class="sub">Values describe the powders tested. Follow the supplier's safety data sheet and a dust hazard analysis for any specific site.</p>
+</section>
+</div>
+{% endblock %}

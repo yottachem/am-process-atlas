@@ -65,6 +65,40 @@ def materials():
     return rows
 
 
+# Powder-level data per grade (powders.csv) and the powder section's sourced content (powder.yaml).
+# Numeric cells hold one value or a published range "lo-hi". status "unavailable": listed, no values.
+POWDER_FIELDS = ["d10", "d50", "d90", "bulk_density", "tm", "refresh", "moisture", "price", "price_kg"]
+POWDER_CLASSES = ["polymer", "elastomer", "composite"]
+POWDER_PROCESSES = ["sls", "htsls", "mjf", "hss"]
+
+
+def powders():
+    with (REF / "powders.csv").open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        r["values"] = {k: parse_value(r[k]) for k in POWDER_FIELDS}
+        r["available"] = r["status"] != "unavailable"
+        p, kg = r["values"]["price"], r["values"]["price_kg"]
+        r["per_kg"] = round(p["mid"] / kg["mid"]) if p and kg else None
+    return rows
+
+
+def powder():
+    d = _yaml("powder.yaml")
+    src = d["sources"]
+    for sec in ("properties", "aging", "safety"):
+        for item in d[sec]:
+            for k in ("src", "src2"):
+                if isinstance(item.get(k), str):
+                    item[k] = src[item[k]]
+    for r in d["routes"]:
+        r["refs"] = [src[x["src"]] if "src" in x else x for x in r["refs"]]
+    d["window"]["source"] = src[d["window"]["source"]]
+    for w in d["window"]["rows"]:
+        w["width"] = round(w["tm_onset"] - w["tc_onset"], 1)
+    return d
+
+
 def derive_ratings(procs, bands, rubric):
     """Ratings with derived_from come from the band position: smallest feature, largest part, lowest price score 5."""
     for k, d in rubric.items():
@@ -102,4 +136,6 @@ def load():
         "pairs": pairs,
         "notes": notes(),
         "materials": materials(),
+        "powders": powders(),
+        "powder": powder(),
     }

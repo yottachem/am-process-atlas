@@ -198,6 +198,44 @@ def materials_payload(ref):
             "uses": [list(u) for u in GRADE_USES.items()], "axes": [list(a) for a in MATERIAL_AXES]}
 
 
+def powder_cell(m, key, unit=""):
+    """Table text for one powder value; published ranges stay ranges; a dash when the sheet does not state it."""
+    v = m["values"][key]
+    return f"{v['text']}{unit}" if v else "–"
+
+
+def powder_groups(grades):
+    """Group grade rows by base polymer family for the table, in a fixed reading order."""
+    order = [("PA12", "Polyamide 12"), ("PA11", "Polyamide 11"), ("other", "Other polyamides, PP, and high-temperature polymers"),
+             ("elastomer", "Elastomers")]
+    def fam(m):
+        if m["class"] == "elastomer":
+            return "elastomer"
+        b = m["base"]
+        return "PA12" if b.startswith("PA12") else "PA11" if b.startswith("PA11") else "other"
+    out = []
+    for k, label in order:
+        rows = sorted([m for m in grades if fam(m) == k], key=lambda m: (m["seller"].lower(), m["grade"].lower()))
+        if rows:
+            out.append({"id": k, "label": label, "rows": rows})
+    return out
+
+
+def window_chart(window):
+    """Server-rendered range bars: crystallization onset to melt onset per powder state, on a shared °C axis."""
+    rows = window["rows"]
+    lo, hi = 150, 185
+    left, right, top, rh = 96, 24, 14, 38
+    w = 640
+    x = lambda t: left + (t - lo) / (hi - lo) * (w - left - right)
+    h = top + rh * len(rows) + 34
+    ticks = list(range(lo, hi + 1, 5))
+    return {"w": w, "h": h, "left": left, "top": top, "rh": rh, "axis_y": top + rh * len(rows) + 4,
+            "ticks": [{"t": t, "x": round(x(t), 1)} for t in ticks],
+            "bars": [{"label": r["label"], "y": top + i * rh + rh / 2, "x1": round(x(r["tc_onset"]), 1), "x2": round(x(r["tm_onset"]), 1),
+                      "tc": r["tc_onset"], "tm": r["tm_onset"], "width": r["width"]} for i, r in enumerate(rows)]}
+
+
 def landscape_rows(ref, labels):
     """One row per process: entry band, vendor text, and every product with a sourced price."""
     prices = {}
@@ -286,7 +324,7 @@ def coverage(ref):
     return [("Processes", len(procs)), ("References", sum(len(p["refs"]) for p in procs)),
             ("Bands marked estimate", f"{est} of {3 * len(procs)}"), ("Vendors", len(ref["vendors"])),
             ("Products with a public price", priced), ("Material grades", sum(m["available"] for m in ref["materials"])),
-            ("Practitioner notes", len(ref["notes"])), ("Accepted events", len(load_ledger()))]
+            ("Powder grades with data", sum(m["available"] for m in ref["powders"])), ("Practitioner notes", len(ref["notes"])), ("Accepted events", len(load_ledger()))]
 
 
 def build(preview=False):
@@ -331,6 +369,10 @@ def build(preview=False):
            unavailable=[m for m in ref["materials"] if not m["available"]],
            class_labels=GRADE_CLASS_LABELS, use_labels=GRADE_USES, process_names={p["id"]: p["name"] for p in procs}, cell=grade_cell,
            payload_procs=len({m["process"] for m in grades}))
+    pgrades = [m for m in ref["powders"] if m["available"]]
+    render("powders.html.j2", "powders.html", "powders", pgrades=pgrades, punavailable=[m for m in ref["powders"] if not m["available"]],
+           pw=ref["powder"], process_names={p["id"]: p["name"] for p in procs}, pcell=powder_cell, pchart=window_chart(ref["powder"]["window"]),
+           pbases=powder_groups(pgrades), short_names={"sls": "SLS", "htsls": "High-temp SLS", "mjf": "MJF", "hss": "HSS / SAF"})
     groups = {}
     for k, label, unit, d, step, help_, group in calc.INPUTS:
         groups.setdefault(group, []).append((k, label, unit, d, step, help_))
@@ -353,7 +395,7 @@ def build(preview=False):
     write_events_csv(DIST / "events.csv", events)
     render("status.html.j2", "status.html", "status", coverage=coverage(ref), linkcheck=linkcheck, feed=fs)
     for p in procs:
-        render("process.html.j2", f"{p['id']}.html", p["id"], p=p, note=ref["notes"].get(p["id"]), note_targets=NOTE_TARGETS,
+        render("process.html.j2", f"{p['id']}.html", p["id"], p=p, powder_grades=[m for m in pgrades if m["process"] == p["id"]], note=ref["notes"].get(p["id"]), note_targets=NOTE_TARGETS,
                pairs=[r for r in pairs if p["id"] in r["processes"]], grades=grades_by_process.get(p["id"], []),
                alternatives=alternatives(p, procs, bands, ref["rubric"]))
 
@@ -361,7 +403,8 @@ def build(preview=False):
     write_csv(DIST / "processes.csv", ref)
     write_vendors_csv(DIST / "vendors.csv", ref)
     shutil.copy(ROOT / "reference" / "materials.csv", DIST / "materials.csv")
-    pages = ["", "compare.html", "materials.html", "calculator.html", "landscape.html", "events.html", "methods.html", "status.html"] + [f"{r['id']}.html" for r in pairs] + [f"{p['id']}.html" for p in procs]
+    shutil.copy(ROOT / "reference" / "powders.csv", DIST / "powders.csv")
+    pages = ["", "compare.html", "materials.html", "powders.html", "calculator.html", "landscape.html", "events.html", "methods.html", "status.html"] + [f"{r['id']}.html" for r in pairs] + [f"{p['id']}.html" for p in procs]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"<url><loc>{SITE_URL}{u}</loc></url>\n" for u in pages) + "</urlset>\n")
     (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if preview else f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
