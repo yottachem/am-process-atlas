@@ -28,6 +28,12 @@
 {% else %}<td class="band" colspan="4">Not run yet</td>{% endif %}</tr>
 {% endfor %}</tbody></table></div></section>
 
+{% if pcopies %}<section style="display:grid;gap:10px" id="copies"><h2>Powder grades awaiting a vendor-hosted source</h2>
+<p class="sub">These rows on the <a href="powders.html#grades">powders page</a> use a copy of the vendor's data sheet hosted by a third party. The search for a vendor-hosted source is repeated; each row is replaced when one is found (see <a href="methods.html#powders">methods</a>).</p>
+<div class="tframe"><table class="stack grid2c"><thead><tr><th>Grade</th><th>Copy hosted by</th><th>Vendor source last searched</th></tr></thead><tbody>
+{% for m in pcopies %}<tr><td><a href="powders.html#p-{{ m.id }}">{{ m.grade }}</a> <span class="sub">({{ m.seller }})</span></td><td data-label="Copy hosted by">{{ m.copy_host }}</td><td class="band" data-label="Last searched">{{ m.primary_searched }}</td></tr>{% endfor %}
+</tbody></table></div></section>{% endif %}
+
 <section style="display:grid;gap:10px"><h2>Link check</h2>
 {% if linkcheck %}<p class="sub">Checked {{ linkcheck.checked }}: {{ linkcheck.n_ok }} resolve, {{ linkcheck.n_blocked }} refuse automated requests (reviewed by hand), {{ linkcheck.n_failed }} failed.</p>
 {% if linkcheck.failed %}<div class="tframe"><table><thead><tr><th>URL</th><th>Result</th><th>Cited by</th></tr></thead><tbody>

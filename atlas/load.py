@@ -1,5 +1,6 @@
 """Load and join the hand-curated reference files."""
 import csv
+from urllib.parse import urlparse
 from pathlib import Path
 
 import yaml
@@ -67,6 +68,8 @@ def materials():
 
 # Powder-level data per grade (powders.csv) and the powder section's sourced content (powder.yaml).
 # Numeric cells hold one value or a published range "lo-hi". status "unavailable": listed, no values.
+# status "copy": values from a vendor document hosted by a third party, used only until a vendor-hosted
+# source is found; primary_searched is the date the last search for that source ran.
 POWDER_FIELDS = ["d10", "d50", "d90", "bulk_density", "tm", "refresh", "moisture", "price", "price_kg"]
 POWDER_CLASSES = ["polymer", "elastomer", "composite"]
 POWDER_PROCESSES = ["sls", "htsls", "mjf", "hss"]
@@ -78,6 +81,8 @@ def powders():
     for r in rows:
         r["values"] = {k: parse_value(r[k]) for k in POWDER_FIELDS}
         r["available"] = r["status"] != "unavailable"
+        r["is_copy"] = r["status"] == "copy"
+        r["copy_host"] = urlparse(r["tds_url"]).hostname.removeprefix("www.") if r["is_copy"] else ""
         p, kg = r["values"]["price"], r["values"]["price_kg"]
         r["per_kg"] = round(p["mid"] / kg["mid"]) if p and kg else None
     return rows

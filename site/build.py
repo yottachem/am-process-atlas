@@ -324,7 +324,8 @@ def coverage(ref):
     return [("Processes", len(procs)), ("References", sum(len(p["refs"]) for p in procs)),
             ("Bands marked estimate", f"{est} of {3 * len(procs)}"), ("Vendors", len(ref["vendors"])),
             ("Products with a public price", priced), ("Material grades", sum(m["available"] for m in ref["materials"])),
-            ("Powder grades with data", sum(m["available"] for m in ref["powders"])), ("Practitioner notes", len(ref["notes"])), ("Accepted events", len(load_ledger()))]
+            ("Powder grades with data", sum(m["available"] for m in ref["powders"])),
+            ("Powder grades from third-party copies", sum(m["is_copy"] for m in ref["powders"])), ("Practitioner notes", len(ref["notes"])), ("Accepted events", len(load_ledger()))]
 
 
 def build(preview=False):
@@ -393,7 +394,8 @@ def build(preview=False):
            event_companies=[{"id": i, "name": n} for i, n in sorted({(e["company"], e["company_name"]) for e in events}, key=lambda c: c[1].lower())])
     write_rss(DIST / "events.xml", events)
     write_events_csv(DIST / "events.csv", events)
-    render("status.html.j2", "status.html", "status", coverage=coverage(ref), linkcheck=linkcheck, feed=fs)
+    render("status.html.j2", "status.html", "status", coverage=coverage(ref), linkcheck=linkcheck, feed=fs,
+           pcopies=sorted([m for m in ref["powders"] if m["is_copy"]], key=lambda m: (m["primary_searched"], m["grade"])))
     for p in procs:
         render("process.html.j2", f"{p['id']}.html", p["id"], p=p, powder_grades=[m for m in pgrades if m["process"] == p["id"]], note=ref["notes"].get(p["id"]), note_targets=NOTE_TARGETS,
                pairs=[r for r in pairs if p["id"] in r["processes"]], grades=grades_by_process.get(p["id"], []),

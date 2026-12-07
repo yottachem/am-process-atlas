@@ -264,13 +264,20 @@ tr.tot td{font-weight:600}
   table.mtbl.stack tr.grp th{display:block;background:none;border:0;padding:0}
   table.mtbl.stack tr.grp th>span{position:static}
   table.mtbl.stack td.nm{min-width:0}
+  /* powders: figures carry a method line, so two across; notes full width */
+  table.ptbl.stack tr[id]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  table.ptbl.stack td.pn{grid-column:1/-1}
+  table.ptbl.stack td.pn:empty{display:none}
 }
 
 /* Powders grade table: room for notes and source so rows stay short; units keep their case under uppercase headers. */
 @media (min-width:601px){
   .ptbl{min-width:1480px}
-  .ptbl td.pnote{min-width:230px}
+  .ptbl td.pn{min-width:230px}
   .ptbl td.msrc{min-width:190px}
   .ptbl td.nm{z-index:2;box-shadow:1px 0 0 var(--line)}
 }
 th .nt{text-transform:none}
+.srck{display:inline-flex;align-items:center;gap:5px;font:500 11.5px/1.2 var(--f-body);color:var(--ink-2);white-space:nowrap}
+.srck::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.srck.vendor{--c:var(--m3)} .srck.copy{--c:var(--m2)}

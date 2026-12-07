@@ -33,23 +33,24 @@
 </section>
 
 <section id="grades" style="display:grid;gap:10px"><h2>Grades</h2>
-<div class="caveat"><b>Powder values are not directly comparable across vendors.</b> Melting points depend on the DSC heating rate and whether the first or second heat is reported; size may be a median (D50) or a mean, by laser diffraction or image analysis; refresh is the minimum share of fresh powder the vendor recommends. The method is shown beside each value. A dash means the vendor's sheet does not state it.</div>
+<div class="caveat"><b>Powder values are not directly comparable across vendors.</b> Melting points depend on the DSC heating rate and whether the first or second heat is reported; size may be a median (D50) or a mean, by laser diffraction or image analysis; refresh is the minimum share of fresh powder the vendor recommends. The method is shown beside each value. A dash means the sheet does not state it.</div>
+{% set ncopy = pgrades|selectattr("is_copy")|list|length %}{% if ncopy %}<p class="sub" style="max-width:90ch"><span class="srck vendor">Vendor-hosted</span> rows come from the vendor's own site. <span class="srck copy">Third-party copy</span> rows ({{ ncopy }}) come from a vendor data sheet that the vendor no longer hosts, read from a copy on a reseller or publisher site; they are replaced as soon as a vendor-hosted source is found. See <a href="status.html#copies">status</a> for the last search date per grade.</p>{% endif %}
 <div class="tframe"><table class="mtbl ptbl stack"><thead><tr><th>Grade</th><th>Process</th><th>Size, <span class="nt">µm</span></th><th>Bulk density, <span class="nt">g/cm³</span></th><th>Melting point, °C</th><th>Min. fresh powder, %</th><th>Atmosphere</th><th>List price</th><th>Notes</th><th>Source</th></tr></thead>
 {% for g in pbases %}<tbody><tr class="grp"><th colspan="10"><span>{{ g.label }} <span class="sub">{{ g.rows|length }} grades</span></span></th></tr>
 {% for m in g.rows %}<tr id="p-{{ m.id }}">
 <td class="nm">{{ m.grade }}<div class="sub">{{ m.seller }} · {{ m.base }}{% if m.filler %} · {{ m.filler }}{% endif %}</div></td>
 <td data-label="Process" style="white-space:nowrap"><a href="{{ m.process }}.html" title="{{ process_names[m.process] }}">{{ short_names[m.process] }}</a></td>
-<td class="band" data-label="Particle size, microns">{% if m.values.d50 %}{% if m.values.d10 %}{{ m.d10 }} / {% endif %}{{ m.d50 }}{% if m.values.d90 %} / {{ m.d90 }}{% endif %}<div class="sub">{% if m.values.d10 %}D10 / D50 / D90{% else %}{{ m.size_basis }}{% endif %}, {{ m.size_method }}</div>{% else %}–{% endif %}</td>
+<td class="band" data-label="Particle size, microns">{% if m["values"].d50 %}{% if m["values"].d10 %}{{ m.d10 }} / {% endif %}{{ m.d50 }}{% if m["values"].d90 %} / {{ m.d90 }}{% endif %}<div class="sub">{% if m["values"].d10 %}D10 / D50 / D90{% elif m.size_basis == "Not stated" %}basis not stated{% else %}{{ m.size_basis }}{% endif %}, {{ m.size_method }}</div>{% else %}–{% endif %}</td>
 <td class="band" data-label="Bulk density">{{ pcell(m, "bulk_density") }}{% if m.bd_method %}<div class="sub">{{ m.bd_method }}</div>{% endif %}</td>
-<td class="band" data-label="Melting point">{{ pcell(m, "tm") }}{% if m.values.tm %}<div class="sub">{{ m.dsc_method }}</div>{% endif %}</td>
+<td class="band" data-label="Melting point">{{ pcell(m, "tm") }}{% if m["values"].tm %}<div class="sub">{{ m.dsc_method }}</div>{% endif %}</td>
 <td class="band" data-label="Min. fresh %">{{ pcell(m, "refresh") }}</td>
 <td data-label="Atmosphere">{{ m.atmosphere or "–" }}</td>
 <td class="band" data-label="List price">{% if m.per_kg %}{{ m.currency }} {{ m.price }} / {{ m.price_kg }} kg<div class="sub">about {{ m.per_kg }}/kg, <a href="{{ m.price_url }}" rel="noopener">store</a></div>{% else %}–{% endif %}</td>
-<td data-label="Notes" class="sub pnote">{% if m.moisture %}Moisture {{ m.moisture }}%. {% endif %}{{ m.note }}</td>
-<td class="msrc" data-label="Source"><a href="{{ m.tds_url }}" rel="noopener">{{ m.doc }}</a></td></tr>
+<td data-label="Notes" class="sub pn">{% if m.moisture %}Moisture {{ m.moisture }}%. {% endif %}{{ m.note }}</td>
+<td class="msrc" data-label="Source">{% if m.is_copy %}<span class="srck copy">Third-party copy</span>{% else %}<span class="srck vendor">Vendor-hosted</span>{% endif %}<br><a href="{{ m.tds_url }}" rel="noopener">{{ m.doc }}</a></td></tr>
 {% endfor %}</tbody>{% endfor %}</table></div>
-{% if punavailable %}<p class="sub">Not listed with values: {% for m in punavailable %}{{ m.grade }} ({{ m.seller }}){% if not loop.last %}, {% endif %}{% endfor %}. No vendor-hosted data sheet was found for these grades; copies hosted by resellers or service bureaus are not used.</p>{% endif %}
-<p class="sub">Read from vendor pages on {{ pgrades|map(attribute="as_of")|max }}. List prices are the vendor's own store price before tax and volume discounts; most powder vendors do not publish one. Download: <a href="powders.csv">powders.csv</a>. Printed-part properties for many of these grades are in the <a href="materials.html">materials explorer</a>.</p>
+{% if punavailable %}<p class="sub">Not listed with values: {% for m in punavailable %}{{ m.grade }} ({{ m.seller }}){% if not loop.last %}, {% endif %}{% endfor %}. No data sheet from the vendor, or a verifiable copy of one, was found for these grades.</p>{% endif %}
+<p class="sub">Read from vendor pages and labeled copies; latest read {{ pgrades|map(attribute="as_of")|max }}. List prices are the vendor's own store price before tax and volume discounts; most powder vendors do not publish one. Download: <a href="powders.csv">powders.csv</a>. Printed-part properties for many of these grades are in the <a href="materials.html">materials explorer</a>.</p>
 </section>
 
 <section id="made" style="display:grid;gap:10px"><h2>How powders are made</h2>

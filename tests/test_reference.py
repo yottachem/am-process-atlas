@@ -130,6 +130,14 @@ def test_build_smoke(tmp_path, monkeypatch):
     pw = (tmp_path / "powders.html").read_text()
     assert all(f'id="p-{m["id"]}"' in pw for m in ref["powders"] if m["available"])
     assert (tmp_path / "powders.csv").exists() and "powders.html" in (tmp_path / "sitemap.xml").read_text()
+    import re
+    sized = {m["id"] for m in ref["powders"] if m["available"] and m["values"]["d50"]}
+    for m in ref["powders"]:
+        if m["id"] in sized:
+            row = re.search(rf'id="p-{m["id"]}">(.*?)</tr>', pw, re.S).group(1)
+            assert f'data-label="Particle size, microns">{m["d50"]}' in row or f'data-label="Particle size, microns">{m["d10"]} / ' in row, m["id"]
+        if m["available"] and m["dsc_method"]:
+            assert m["dsc_method"] in pw, ("melting method rendered", m["id"])
     land = (tmp_path / "landscape.html").read_text()
     assert all(f'href="{p["id"]}.html"' in land for p in ref["processes"])
     assert "Open review flags" not in (tmp_path / "sla.html").read_text()
@@ -183,7 +191,8 @@ def test_pair_ids_unique():
 
 
 # Plausible bounds per property (display units as stored: MPa, %, degrees C), to catch unit slips such as GPa typed as MPa.
-THIRD_PARTY = ("sculpteo", "seas.harvard.edu", "cdn.shopify.com", "ulprospector", "protolabs", "goengineer", "matterhackers")
+THIRD_PARTY = ("sculpteo", "seas.harvard.edu", "cdn.shopify.com", "ulprospector", "protolabs", "goengineer", "matterhackers",
+               "proto3000", "3dprinting.com")
 BOUNDS = {"uts": (1, 2000), "mod": (1, 250000), "elong": (0.3, 1000), "hdt": (30, 350)}
 
 
@@ -227,21 +236,28 @@ POWDER_BOUNDS = {"d10": (1, 200), "d50": (5, 250), "d90": (10, 400), "bulk_densi
 def test_powder(m):
     import datetime
     assert m["process"] in POWDER_PROCESSES and m["process"] in D["process_by_id"], m["process"]
-    assert m["status"] in ("", "unavailable")
+    assert m["status"] in ("", "unavailable", "copy")
     datetime.date.fromisoformat(m["as_of"])
     if not m["available"]:
         assert m["grade"] and m["seller"] and m["note"], "unavailable rows say why"
         assert not any(m["values"].values()) and not m["tds_url"], "unavailable rows carry no values or source"
         return
     assert m["class"] in POWDER_CLASSES and m["grade"] and m["seller"] and m["base"] and m["doc"]
-    assert m["tds_url"].startswith("https://") and not any(h in m["tds_url"] for h in THIRD_PARTY), "vendor-hosted pages only"
+    assert m["tds_url"].startswith("https://")
+    if m["is_copy"]:
+        assert "copy hosted by" in m["doc"], "a copy names its host in the source text"
+        datetime.date.fromisoformat(m["primary_searched"])
+        assert not m["price"], "prices come from the vendor's own store only"
+    else:
+        assert not any(h in m["tds_url"] for h in THIRD_PARTY), "vendor-hosted pages unless the row is a labeled copy"
+        assert not m["primary_searched"]
     vals = {k: v for k, v in m["values"].items() if v}
     assert vals, "at least one value"
     for k, v in vals.items():
         lo, hi = POWDER_BOUNDS[k]
         assert v["lo"] <= v["hi"] and lo <= v["lo"] and v["hi"] <= hi, (k, v)
     if m["values"]["d50"]:
-        assert m["size_basis"] in ("D50", "Mean") and m["size_method"], "size says what it is and how it was measured"
+        assert m["size_basis"] in ("D50", "Mean", "Not stated") and m["size_method"], "size says what it is and how it was measured"
     if m["values"]["d10"] or m["values"]["d90"]:
         assert m["size_basis"] == "D50"
     assert bool(m["values"]["bulk_density"]) == bool(m["bd_method"])
