@@ -1,21 +1,21 @@
 {
  "accept": {
-  "at": "2026-12-10 02:16 UTC",
+  "at": "2026-12-11 05:14 UTC",
   "auto": 0,
   "dup": 0,
-  "open": 57,
-  "queued": 9
+  "open": 63,
+  "queued": 6
  },
  "news:bing": {
-  "at": "2026-12-10 02:16 UTC",
-  "companies": 44,
+  "at": "2026-12-11 05:14 UTC",
+  "companies": 45,
   "error_sample": [],
   "errors": 0,
-  "fetched": 660,
-  "kept": 619
+  "fetched": 661,
+  "kept": 618
  },
  "news:gdelt": {
-  "at": "2026-12-10 02:16 UTC",
+  "at": "2026-12-11 05:14 UTC",
   "companies": 0,
   "error_sample": [
    "3d-systems: RuntimeError: GDELT rate limit; skipped for the rest of this run"
@@ -25,15 +25,18 @@
   "kept": 0
  },
  "news:gnews": {
-  "at": "2026-12-10 02:16 UTC",
+  "at": "2026-12-11 05:14 UTC",
   "companies": 28,
-  "error_sample": [],
-  "errors": 0,
-  "fetched": 208,
-  "kept": 52
+  "error_sample": [
+   "formlabs: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Formlabs%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
+   "prodways: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Prodways%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "errors": 2,
+  "fetched": 220,
+  "kept": 54
  },
  "news:newsroom": {
-  "at": "2026-12-10 02:16 UTC",
+  "at": "2026-12-11 05:14 UTC",
   "companies": 0,
   "error_sample": [],
   "errors": 0,
@@ -41,7 +44,7 @@
   "kept": 0
  },
  "sec": {
-  "at": "2026-12-10 02:11 UTC",
+  "at": "2026-12-11 05:09 UTC",
   "companies": 9,
   "error_sample": [],
   "errors": 0,
