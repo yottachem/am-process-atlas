@@ -1,21 +1,21 @@
 {
  "accept": {
-  "at": "2026-12-12 05:05 UTC",
+  "at": "2026-12-13 03:50 UTC",
   "auto": 0,
   "dup": 0,
   "open": 66,
-  "queued": 3
+  "queued": 0
  },
  "news:bing": {
-  "at": "2026-12-12 05:05 UTC",
+  "at": "2026-12-13 03:50 UTC",
   "companies": 44,
   "error_sample": [],
   "errors": 0,
-  "fetched": 648,
-  "kept": 599
+  "fetched": 651,
+  "kept": 607
  },
  "news:gdelt": {
-  "at": "2026-12-12 05:05 UTC",
+  "at": "2026-12-13 03:50 UTC",
   "companies": 0,
   "error_sample": [
    "stratasys: RuntimeError: GDELT rate limit; skipped for the rest of this run"
@@ -25,19 +25,15 @@
   "kept": 0
  },
  "news:gnews": {
-  "at": "2026-12-12 05:05 UTC",
-  "companies": 23,
-  "error_sample": [
-   "carbon: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Carbon%22+%28%223D+printing%22+OR+%223D+printer%22+OR+%2",
-   "formlabs: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Formlabs%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
-   "hp: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22HP%22+%28%223D+printing%22+OR+%223D+printer%22+OR+%223D+prin"
-  ],
-  "errors": 4,
-  "fetched": 155,
-  "kept": 48
+  "at": "2026-12-13 03:50 UTC",
+  "companies": 26,
+  "error_sample": [],
+  "errors": 0,
+  "fetched": 194,
+  "kept": 44
  },
  "news:newsroom": {
-  "at": "2026-12-12 05:05 UTC",
+  "at": "2026-12-13 03:50 UTC",
   "companies": 0,
   "error_sample": [],
   "errors": 0,
@@ -45,7 +41,7 @@
   "kept": 0
  },
  "sec": {
-  "at": "2026-12-12 04:58 UTC",
+  "at": "2026-12-13 03:45 UTC",
   "companies": 9,
   "error_sample": [],
   "errors": 0,
