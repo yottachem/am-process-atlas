@@ -1,14 +1,106 @@
 {
- "checked": "2026-11-23",
- "n_ok": 136,
- "n_blocked": 15,
- "n_failed": 1,
+ "checked": "2026-12-14",
+ "n_ok": 125,
+ "n_blocked": 14,
+ "n_failed": 13,
  "failed": [
   {
-   "url": "https://fabrisonic.com/wp-content/uploads/2024/04/SonicLayer-7200-R4.pdf",
-   "status": "ConnectTimeout",
+   "url": "https://www.aniwaa.com/product/3d-printers/3d-systems-projet-660pro/",
+   "status": "ConnectionError",
    "used_by": [
-    "uam"
+    "3d-systems",
+    "cbj"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/cead-bead/",
+   "status": "ConnectionError",
+   "used_by": [
+    "pellet"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/cellink-bio-x/",
+   "status": "ConnectionError",
+   "used_by": [
+    "bio"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/cobod-bod2/",
+   "status": "ConnectionError",
+   "used_by": [
+    "cobod",
+    "conc"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/exone-s-max/",
+   "status": "ConnectionError",
+   "used_by": [
+    "exone",
+    "sbj"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/hp-jet-fusion-5200/",
+   "status": "ConnectionError",
+   "used_by": [
+    "hp",
+    "mjf"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/impossible-objects-cbam5/",
+   "status": "ConnectionError",
+   "used_by": [
+    "cbam"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/lithoz-cerafab-s65/",
+   "status": "ConnectionError",
+   "used_by": [
+    "lcm"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/markforged-mark-two/",
+   "status": "ConnectionError",
+   "used_by": [
+    "cf",
+    "markforged"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/solidscape-s500/",
+   "status": "ConnectionError",
+   "used_by": [
+    "solidscape",
+    "wax"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/stratasys-h350/",
+   "status": "ConnectionError",
+   "used_by": [
+    "hss",
+    "stratasys"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/trumpf-truprint-1000-lmf/",
+   "status": "ConnectionError",
+   "used_by": [
+    "lpbf"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/xjet-carmel-1400c/",
+   "status": "ConnectionError",
+   "used_by": [
+    "npj",
+    "xjet"
    ]
   }
  ],
@@ -75,13 +167,6 @@
    "status": 403,
    "used_by": [
     "note:lpbf"
-   ]
-  },
-  {
-   "url": "https://doi.org/10.3390/polym10020178",
-   "status": 403,
-   "used_by": [
-    "note:clip"
    ]
   },
   {

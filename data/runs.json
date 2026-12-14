@@ -1,39 +1,41 @@
 {
  "accept": {
-  "at": "2026-12-13 03:50 UTC",
+  "at": "2026-12-14 03:09 UTC",
   "auto": 0,
   "dup": 0,
   "open": 66,
   "queued": 0
  },
  "news:bing": {
-  "at": "2026-12-13 03:50 UTC",
+  "at": "2026-12-14 03:09 UTC",
   "companies": 44,
   "error_sample": [],
   "errors": 0,
-  "fetched": 651,
-  "kept": 607
+  "fetched": 660,
+  "kept": 610
  },
  "news:gdelt": {
-  "at": "2026-12-13 03:50 UTC",
+  "at": "2026-12-14 03:09 UTC",
   "companies": 0,
   "error_sample": [
-   "stratasys: RuntimeError: GDELT rate limit; skipped for the rest of this run"
+   "3d-systems: RuntimeError: GDELT rate limit; skipped for the rest of this run"
   ],
   "errors": 1,
   "fetched": 0,
   "kept": 0
  },
  "news:gnews": {
-  "at": "2026-12-13 03:50 UTC",
-  "companies": 26,
-  "error_sample": [],
-  "errors": 0,
-  "fetched": 194,
-  "kept": 44
+  "at": "2026-12-14 03:09 UTC",
+  "companies": 21,
+  "error_sample": [
+   "hp: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22HP%22+%28%223D+printing%22+OR+%223D+printer%22+OR+%223D+prin"
+  ],
+  "errors": 1,
+  "fetched": 118,
+  "kept": 31
  },
  "news:newsroom": {
-  "at": "2026-12-13 03:50 UTC",
+  "at": "2026-12-14 03:09 UTC",
   "companies": 0,
   "error_sample": [],
   "errors": 0,
@@ -41,7 +43,7 @@
   "kept": 0
  },
  "sec": {
-  "at": "2026-12-13 03:45 UTC",
+  "at": "2026-12-14 03:04 UTC",
   "companies": 9,
   "error_sample": [],
   "errors": 0,
