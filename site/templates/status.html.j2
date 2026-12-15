@@ -28,6 +28,12 @@
 {% else %}<td class="band" colspan="4">Not run yet</td>{% endif %}</tr>
 {% endfor %}</tbody></table></div></section>
 
+{% if mcopies %}<section style="display:grid;gap:10px" id="filament-copies"><h2>Filament grades awaiting a maker-hosted source</h2>
+<p class="sub">These rows in the <a href="materials.html">materials explorer</a> use the maker's data sheet as posted on MatterHackers. The search for a maker-hosted copy is repeated; each row is replaced when one is found (see <a href="methods.html#materials">methods</a>).</p>
+<div class="tframe"><table class="stack grid2c"><thead><tr><th>Grade</th><th>Copy hosted by</th><th>Maker source last searched</th></tr></thead><tbody>
+{% for m in mcopies %}<tr><td><a href="materials.html#g-{{ m.id }}">{{ m.grade }}</a> <span class="sub">({{ m.vendor }})</span></td><td data-label="Copy hosted by">{{ m.copy_host }}</td><td class="band" data-label="Last searched">{{ m.primary_searched }}</td></tr>{% endfor %}
+</tbody></table></div></section>{% endif %}
+
 {% if pcopies %}<section style="display:grid;gap:10px" id="copies"><h2>Powder grades awaiting a vendor-hosted source</h2>
 <p class="sub">These rows on the <a href="powders.html#grades">powders page</a> use a copy of the vendor's data sheet hosted by a third party. The search for a vendor-hosted source is repeated; each row is replaced when one is found (see <a href="methods.html#powders">methods</a>).</p>
 <div class="tframe"><table class="stack grid2c"><thead><tr><th>Grade</th><th>Copy hosted by</th><th>Vendor source last searched</th></tr></thead><tbody>

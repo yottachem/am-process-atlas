@@ -1,11 +1,12 @@
 import re
 import os
+from urllib.parse import urlparse
 from pathlib import Path
 
 import pytest
 
-from atlas.load import (CAPABILITIES, GRADE_CLASSES, GRADE_USES, MATERIAL_CLASSES, MATERIAL_FIELDS, MATURITY, POWDER_CLASSES,
-                        POWDER_FIELDS, POWDER_PROCESSES, load)
+from atlas.load import (CAPABILITIES, GRADE_CLASSES, GRADE_USES, MATERIAL_CLASSES, MATERIAL_COPY_HOSTS, MATERIAL_FIELDS, MATURITY,
+                        POWDER_CLASSES, POWDER_FIELDS, POWDER_PROCESSES, VENDOR_SITES, load)
 
 D = load()
 GATE = os.environ.get("LAUNCH_GATE") == "1"
@@ -193,6 +194,7 @@ def test_pair_ids_unique():
 # Plausible bounds per property (display units as stored: MPa, %, degrees C), to catch unit slips such as GPa typed as MPa.
 THIRD_PARTY = ("sculpteo", "seas.harvard.edu", "cdn.shopify.com", "ulprospector", "protolabs", "goengineer", "matterhackers",
                "proto3000", "3dprinting.com")
+FILAMENT_PROCESSES = ("fff", "cf", "ifdm", "bmfff")
 BOUNDS = {"uts": (1, 2000), "mod": (1, 250000), "elong": (0.3, 1000), "hdt": (30, 350)}
 
 
@@ -201,7 +203,7 @@ def test_material(m):
     import datetime
     assert m["process"] in D["process_by_id"], m["process"]
     assert m["class"] in GRADE_CLASSES
-    assert m["status"] in ("", "unavailable")
+    assert m["status"] in ("", "unavailable", "copy")
     assert m["use"] in GRADE_USES, m["use"]
     datetime.date.fromisoformat(m["as_of"])
     if not m["available"]:
@@ -211,7 +213,18 @@ def test_material(m):
     assert m["grade"] and m["vendor"] and m["base"] and m["orientation"] and m["condition"] and m["doc"]
     assert m["standard"], "standard may be 'Not stated' but not blank"
     assert m["tds_url"].startswith("https://")
-    assert not any(h in m["tds_url"] for h in THIRD_PARTY), "vendor-hosted sheets only"
+    host = urlparse(m["tds_url"]).hostname.removeprefix("www.")
+    own = VENDOR_SITES.get(m["vendor"])
+    if m["is_copy"]:
+        assert m["process"] in FILAMENT_PROCESSES, "copies are allowed for filament grades only"
+        assert any(host == h or host.endswith("." + h) for h in MATERIAL_COPY_HOSTS), host
+        assert own is None or not host.endswith(own), "a vendor's sheet on its own site is not a copy"
+        assert "copy hosted by" in m["doc"], "a copy names its host in the source text"
+        datetime.date.fromisoformat(m["primary_searched"])
+    else:
+        assert not m["primary_searched"]
+        if not (own and (host == own or host.endswith("." + own))):
+            assert not any(h in m["tds_url"] for h in THIRD_PARTY), "vendor-hosted sheets unless the row is a labeled copy"
     vals = {k: v for k, v in m["values"].items() if v}
     assert vals, "at least one property"
     for k, v in vals.items():
@@ -224,7 +237,7 @@ def test_material(m):
 def test_material_ids_unique():
     ids = [m["id"] for m in D["materials"]]
     assert len(ids) == len(set(ids))
-    assert len(D["materials"][0]) - 2 == len(MATERIAL_FIELDS) + 14, "materials.csv columns changed; update the loader and tests (minus values, available)"
+    assert len(D["materials"][0]) - 4 == len(MATERIAL_FIELDS) + 15, "materials.csv columns changed; update the loader and tests (minus values, available, is_copy, copy_host)"
 
 
 # Plausible bounds per powder field, to catch unit slips (kg/m3 typed as g/cm3, a refresh typed as a fraction).

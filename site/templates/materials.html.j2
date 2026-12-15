@@ -4,7 +4,7 @@
 {% block body %}
 <div style="display:grid;gap:22px">
 <header class="head"><h1>Materials explorer</h1>
-<p class="lede">{{ grades|length }} printed material grades across {{ payload_procs }} processes, each read from the vendor's public technical data sheet. Pick the properties to plot, then filter by process, use, or material class.</p></header>
+<p class="lede">{{ grades|length }} printed material grades across {{ payload_procs }} processes, each read from the vendor's public technical data sheet{% set ncopy = grades|selectattr("is_copy")|list|length %}{% if ncopy %} or, for {{ ncopy }} filament grades, a labeled copy of it on MatterHackers{% endif %}. Pick the properties to plot, then filter by process, use, or material class.</p></header>
 
 <div class="caveat"><b>Data sheet values are not directly comparable across vendors.</b> Each vendor picks its own test standard, specimen, print orientation, and post-processing. Every point and row shows the standard, orientation, and condition it was measured under; check those before comparing two grades. <a href="methods.html#materials">How values were read</a>.</div>
 
@@ -43,9 +43,10 @@
 <td class="mc" data-label="Class"><span class="mcls" style="--c:var(--c-{{ m.class }})">{{ class_labels[m.class] }}</span></td>
 <td class="band" data-label="Tensile, MPa">{{ cell(m, "uts") }}</td><td class="band" data-label="Modulus, GPa">{{ cell(m, "mod") }}</td><td class="band" data-label="Elong., %">{{ cell(m, "elong") }}</td><td class="band" data-label="HDT, °C">{{ cell(m, "hdt") }}</td>
 <td class="ms" data-label="Standard">{{ m.standard }}</td><td data-label="Orientation">{{ m.orientation }}</td><td data-label="Condition">{{ m.condition }}</td>
-<td class="msrc" data-label="Source"><a href="{{ m.tds_url }}" rel="noopener">{{ m.doc }}</a></td></tr>
+<td class="msrc" data-label="Source">{% if ncopy %}{% if m.is_copy %}<span class="srck copy">Third-party copy</span>{% else %}<span class="srck vendor">Vendor-hosted</span>{% endif %}<br>{% endif %}<a href="{{ m.tds_url }}" rel="noopener">{{ m.doc }}</a></td></tr>
 {% endfor %}</tbody>{% endif %}{% endfor %}</table></div>
 {% if unavailable %}<p class="sub">Unavailable: {% for m in unavailable %}{{ m.grade }} ({{ m.vendor }}){% if not loop.last %}, {% endif %}{% endfor %}. The vendor no longer serves a data sheet for these grades, so they are not plotted.</p>{% endif %}
+{% if ncopy %}<p class="sub"><span class="srck vendor">Vendor-hosted</span> rows come from the maker's own site; MatterHackers is the maker of its own filament lines. <span class="srck copy">Third-party copy</span> rows ({{ ncopy }}) come from the maker's data sheet as posted by MatterHackers, a filament reseller, and are replaced when a maker-hosted copy is found. See <a href="status.html#filament-copies">status</a> for the last search date per grade.</p>{% endif %}
 <p class="sub">Read from vendor data sheets on {{ grades|map(attribute="as_of")|max }}. Vendors revise sheets; the linked sheet is the authority. Download: <a href="materials.csv">materials.csv</a> (modulus in MPa, as published).</p>
 </section>
 </div>

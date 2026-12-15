@@ -392,7 +392,12 @@ vendors:
       as_of: '2026-11-10'
   - name: Jet Fusion 5400 series
     process: mjf
-    price: quote
+    price:
+      value: $60,000 (5420W)
+      basis: list
+      source: https://www.matterhackers.com/store/l/hp-jet-fusion-5400-3d-printer/sk/MRF25GFE
+      publisher: MatterHackers (reseller)
+      as_of: '2026-12-15'
   - name: Metal Jet
     process: mbj
     price: quote
@@ -482,11 +487,11 @@ vendors:
   - name: M450
     process: ded
     price:
-      value: About $154,000
+      value: $203,210
       basis: list
-      source: https://matterhackers.com/store/l/meltio-m450-wire-laser-metal-3d-printer
+      source: https://www.matterhackers.com/store/l/meltio-m450-wire-laser-metal-3d-printer/sk/MF2WA4Z1
       publisher: MatterHackers (reseller)
-      as_of: '2026-11-10'
+      as_of: '2026-12-15'
 - id: microlight3d
   name: Microlight3D
   processes:
@@ -696,7 +701,12 @@ vendors:
   products:
   - name: Factor
     process: ifdm
-    price: quote
+    price:
+      value: $23,684 (Factor 4+; on sale at $22,500)
+      basis: list
+      source: https://www.matterhackers.com/store/l/ultimaker-factor-4/sk/M2ZYJEMQ
+      publisher: MatterHackers (reseller)
+      as_of: '2026-12-15'
   - name: Method
     process: ifdm
     price: quote

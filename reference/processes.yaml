@@ -534,6 +534,9 @@ processes:
     system_price: 100k-500k
     min_feature: 0.2-1mm
     max_part: 300mm-1m
+  band_notes:
+    system_price: Set by the Jet Fusion 5200 series, reported from about $250,000. One reseller lists the Jet Fusion 5420W
+      at $60,000; that listing is an outlier and does not set the band.
   ratings:
     surface: 3
     strength: 4
@@ -1697,11 +1700,11 @@ processes:
     - process
     year: 2021
   - title: Meltio M450 wire-laser metal 3D printer
-    url: https://matterhackers.com/store/l/meltio-m450-wire-laser-metal-3d-printer
+    url: https://www.matterhackers.com/store/l/meltio-m450-wire-laser-metal-3d-printer/sk/MF2WA4Z1
     publisher: MatterHackers (reseller)
     supports:
     - system_price
-    note: About $154,000
+    note: $203,210 list (2026-12-15; shown as currently unavailable)
   - title: Meltio M600 datasheet
     url: https://meltio3d.com/wp-content/uploads/2024/10/Meltio_M600_Datasheet.pdf
     publisher: Meltio

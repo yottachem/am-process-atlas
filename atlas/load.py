@@ -41,10 +41,15 @@ def notes():
 
 # Material grades from vendor-hosted data sheets. Numeric cells hold one value or a published range "lo-hi".
 # status "unavailable": the vendor no longer serves a data sheet; the grade is listed but not plotted.
+# status "copy" (2026-12-15, filament grades): values from the maker's data sheet as hosted by MatterHackers, used
+# until a maker-hosted copy is found; primary_searched is the date the last search for it ran. MatterHackers' own
+# filament lines are vendor-hosted on its site (VENDOR_SITES), not copies.
 # use: the application group the vendor sells the grade for; the explorer sections and filters by it.
 MATERIAL_FIELDS = ["uts_xy", "uts_z", "mod_xy", "mod_z", "elong_xy", "elong_z", "hdt_045"]
 GRADE_CLASSES = ["polymer", "elastomer", "composite", "metal"]
 GRADE_USES = {"general": "Engineering and general purpose", "dental": "Dental", "biomedical": "Biomedical", "castable": "Castable"}
+MATERIAL_COPY_HOSTS = ("matterhackers.com",)
+VENDOR_SITES = {"MatterHackers": "matterhackers.com"}
 
 
 def parse_value(s):
@@ -63,6 +68,8 @@ def materials():
     for r in rows:
         r["values"] = {k: parse_value(r[k]) for k in MATERIAL_FIELDS}
         r["available"] = r["status"] != "unavailable"
+        r["is_copy"] = r["status"] == "copy"
+        r["copy_host"] = urlparse(r["tds_url"]).hostname.removeprefix("www.") if r["is_copy"] else ""
     return rows
 
 
