@@ -1,21 +1,21 @@
 {
  "accept": {
-  "at": "2026-12-15 09:26 UTC",
+  "at": "2026-12-16 05:35 UTC",
   "auto": 0,
   "dup": 0,
   "open": 66,
   "queued": 0
  },
  "news:bing": {
-  "at": "2026-12-15 09:26 UTC",
+  "at": "2026-12-16 05:35 UTC",
   "companies": 45,
   "error_sample": [],
   "errors": 0,
-  "fetched": 643,
-  "kept": 599
+  "fetched": 644,
+  "kept": 608
  },
  "news:gdelt": {
-  "at": "2026-12-15 09:26 UTC",
+  "at": "2026-12-16 05:35 UTC",
   "companies": 0,
   "error_sample": [
    "3d-systems: RuntimeError: GDELT rate limit; skipped for the rest of this run"
@@ -25,15 +25,15 @@
   "kept": 0
  },
  "news:gnews": {
-  "at": "2026-12-15 09:26 UTC",
-  "companies": 19,
+  "at": "2026-12-16 05:35 UTC",
+  "companies": 24,
   "error_sample": [],
   "errors": 0,
-  "fetched": 101,
-  "kept": 20
+  "fetched": 146,
+  "kept": 37
  },
  "news:newsroom": {
-  "at": "2026-12-15 09:26 UTC",
+  "at": "2026-12-16 05:35 UTC",
   "companies": 0,
   "error_sample": [],
   "errors": 0,
@@ -41,7 +41,7 @@
   "kept": 0
  },
  "sec": {
-  "at": "2026-12-15 09:21 UTC",
+  "at": "2026-12-16 05:30 UTC",
   "companies": 9,
   "error_sample": [],
   "errors": 0,
