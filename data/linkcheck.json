@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-15",
- "n_ok": 154,
- "n_blocked": 11,
+ "checked": "2026-12-21",
+ "n_ok": 151,
+ "n_blocked": 14,
  "n_failed": 13,
  "failed": [
   {
@@ -113,6 +113,14 @@
    ]
   },
   {
+   "url": "https://all3dp.com/1/bambu-lab-a1-mini-review/",
+   "status": 403,
+   "used_by": [
+    "bambu-lab",
+    "fff"
+   ]
+  },
+  {
    "url": "https://cobod.com/solution/bod2/specifications/",
    "status": 454,
    "used_by": [
@@ -169,10 +177,24 @@
    ]
   },
   {
-   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5457067/",
+   "url": "https://www.metal-am.com/incus-hammer-lab35-metal-am-machine-in-production/",
    "status": 403,
    "used_by": [
-    "bio"
+    "lmm"
+   ]
+  },
+  {
+   "url": "https://www.metal-am.com/slm-solutions-announces-nxg-xii-600e-metal-3d-printer/",
+   "status": 403,
+   "used_by": [
+    "lpbf"
+   ]
+  },
+  {
+   "url": "https://www.nanoscribe.com/en/products/quantum-x-shape/",
+   "status": 403,
+   "used_by": [
+    "tpp"
    ]
   },
   {
