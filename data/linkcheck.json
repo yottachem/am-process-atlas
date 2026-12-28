@@ -1,9 +1,80 @@
 {
- "checked": "2026-12-21",
- "n_ok": 151,
+ "checked": "2026-12-28",
+ "n_ok": 146,
  "n_blocked": 14,
- "n_failed": 13,
+ "n_failed": 18,
  "failed": [
+  {
+   "url": "https://dbe.unibas.ch/en/services/core-facility-3d-print-lab/home/materials/fullcolor-material/",
+   "status": "ConnectTimeout",
+   "used_by": [
+    "cbj"
+   ]
+  },
+  {
+   "url": "https://doi.org/10.1038/nmat863",
+   "status": 503,
+   "used_by": [
+    "note:diw"
+   ]
+  },
+  {
+   "url": "https://doi.org/10.1557/jmr.2014.138",
+   "status": 503,
+   "used_by": [
+    "note:sls"
+   ]
+  },
+  {
+   "url": "https://link.springer.com/book/10.1007/978-3-030-56127-7",
+   "status": 503,
+   "used_by": [
+    "apf",
+    "bio",
+    "bmfff",
+    "cbam",
+    "cbj",
+    "cf",
+    "clip",
+    "cmf",
+    "conc",
+    "ded",
+    "diw",
+    "dlp",
+    "ebm",
+    "fff",
+    "hss",
+    "htsls",
+    "ifdm",
+    "lcm",
+    "lmj",
+    "lmm",
+    "lpbf",
+    "mbj",
+    "mjf",
+    "msla",
+    "npj",
+    "pellet",
+    "polyjet",
+    "pusl",
+    "sbj",
+    "sla",
+    "sls",
+    "tpp",
+    "uam",
+    "vcj",
+    "waam",
+    "wax"
+   ]
+  },
+  {
+   "url": "https://makezine.com/article/digital-fabrication/3d-printing-workshop/3d-printer-review-elegoo-saturn-4-ultra",
+   "status": 500,
+   "used_by": [
+    "elegoo",
+    "msla"
+   ]
+  },
   {
    "url": "https://www.aniwaa.com/product/3d-printers/3d-systems-projet-660pro/",
    "status": "ConnectionError",
