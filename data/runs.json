@@ -1,39 +1,43 @@
 {
  "accept": {
-  "at": "2026-12-28 21:59 UTC",
+  "at": "2026-12-29 19:42 UTC",
   "auto": 0,
   "dup": 0,
   "open": 73,
   "queued": 0
  },
  "news:bing": {
-  "at": "2026-12-28 21:59 UTC",
+  "at": "2026-12-29 19:42 UTC",
   "companies": 44,
   "error_sample": [],
   "errors": 0,
-  "fetched": 660,
-  "kept": 605
+  "fetched": 662,
+  "kept": 606
  },
  "news:gdelt": {
-  "at": "2026-12-28 21:59 UTC",
-  "companies": 0,
+  "at": "2026-12-29 19:42 UTC",
+  "companies": 1,
   "error_sample": [
-   "3d-systems: RuntimeError: GDELT rate limit; skipped for the rest of this run"
+   "stratasys: RuntimeError: GDELT rate limit; skipped for the rest of this run"
   ],
   "errors": 1,
-  "fetched": 0,
+  "fetched": 1,
   "kept": 0
  },
  "news:gnews": {
-  "at": "2026-12-28 21:59 UTC",
-  "companies": 18,
-  "error_sample": [],
-  "errors": 0,
-  "fetched": 94,
-  "kept": 20
+  "at": "2026-12-29 19:42 UTC",
+  "companies": 0,
+  "error_sample": [
+   "3d-systems: HTTPError: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%223D+Systems%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Ae",
+   "anycubic: HTTPError: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%22Anycubic%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
+   "arc-impact: HTTPError: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%22Arc+Impact%22+%28%223D+printing%22+OR+%22additive+"
+  ],
+  "errors": 45,
+  "fetched": 0,
+  "kept": 0
  },
  "news:newsroom": {
-  "at": "2026-12-28 21:59 UTC",
+  "at": "2026-12-29 19:42 UTC",
   "companies": 0,
   "error_sample": [],
   "errors": 0,
@@ -41,11 +45,11 @@
   "kept": 0
  },
  "sec": {
-  "at": "2026-12-28 21:54 UTC",
+  "at": "2026-12-29 19:31 UTC",
   "companies": 9,
   "error_sample": [],
   "errors": 0,
-  "fetched": 1,
+  "fetched": 2,
   "kept": 0
  }
 }
