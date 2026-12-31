@@ -1,21 +1,21 @@
 {
  "accept": {
-  "at": "2026-12-30 19:02 UTC",
+  "at": "2026-12-31 19:30 UTC",
   "auto": 0,
   "dup": 0,
   "open": 74,
-  "queued": 1
+  "queued": 0
  },
  "news:bing": {
-  "at": "2026-12-30 19:02 UTC",
-  "companies": 44,
+  "at": "2026-12-31 19:30 UTC",
+  "companies": 45,
   "error_sample": [],
   "errors": 0,
-  "fetched": 662,
-  "kept": 605
+  "fetched": 656,
+  "kept": 606
  },
  "news:gdelt": {
-  "at": "2026-12-30 19:02 UTC",
+  "at": "2026-12-31 19:30 UTC",
   "companies": 1,
   "error_sample": [
    "stratasys: RuntimeError: GDELT rate limit; skipped for the rest of this run"
@@ -25,19 +25,15 @@
   "kept": 0
  },
  "news:gnews": {
-  "at": "2026-12-30 19:02 UTC",
-  "companies": 22,
-  "error_sample": [
-   "icon: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22ICON%22+%28%223D-printed+homes%22+OR+%223D+printed+homes%2",
-   "inkbit: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Inkbit%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
-   "sinterit: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Sinterit%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen"
-  ],
-  "errors": 3,
-  "fetched": 166,
-  "kept": 63
+  "at": "2026-12-31 19:30 UTC",
+  "companies": 26,
+  "error_sample": [],
+  "errors": 0,
+  "fetched": 203,
+  "kept": 65
  },
  "news:newsroom": {
-  "at": "2026-12-30 19:02 UTC",
+  "at": "2026-12-31 19:30 UTC",
   "companies": 0,
   "error_sample": [],
   "errors": 0,
@@ -45,7 +41,7 @@
   "kept": 0
  },
  "sec": {
-  "at": "2026-12-30 18:57 UTC",
+  "at": "2026-12-31 19:24 UTC",
   "companies": 9,
   "error_sample": [],
   "errors": 0,
