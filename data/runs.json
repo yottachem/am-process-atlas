@@ -1,39 +1,41 @@
 {
  "accept": {
-  "at": "2026-12-31 19:30 UTC",
+  "at": "2027-01-01 19:28 UTC",
   "auto": 0,
   "dup": 0,
   "open": 74,
   "queued": 0
  },
  "news:bing": {
-  "at": "2026-12-31 19:30 UTC",
+  "at": "2027-01-01 19:28 UTC",
   "companies": 45,
   "error_sample": [],
   "errors": 0,
-  "fetched": 656,
-  "kept": 606
+  "fetched": 654,
+  "kept": 601
  },
  "news:gdelt": {
-  "at": "2026-12-31 19:30 UTC",
+  "at": "2027-01-01 19:28 UTC",
   "companies": 1,
   "error_sample": [
-   "stratasys: RuntimeError: GDELT rate limit; skipped for the rest of this run"
+   "hp: RuntimeError: GDELT rate limit; skipped for the rest of this run"
   ],
   "errors": 1,
-  "fetched": 4,
+  "fetched": 3,
   "kept": 0
  },
  "news:gnews": {
-  "at": "2026-12-31 19:30 UTC",
-  "companies": 26,
-  "error_sample": [],
-  "errors": 0,
-  "fetched": 203,
-  "kept": 65
+  "at": "2027-01-01 19:28 UTC",
+  "companies": 24,
+  "error_sample": [
+   "heygears: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22HeyGears%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "errors": 1,
+  "fetched": 155,
+  "kept": 44
  },
  "news:newsroom": {
-  "at": "2026-12-31 19:30 UTC",
+  "at": "2027-01-01 19:28 UTC",
   "companies": 0,
   "error_sample": [],
   "errors": 0,
@@ -41,7 +43,7 @@
   "kept": 0
  },
  "sec": {
-  "at": "2026-12-31 19:24 UTC",
+  "at": "2027-01-01 19:21 UTC",
   "companies": 9,
   "error_sample": [],
   "errors": 0,
