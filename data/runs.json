@@ -1,41 +1,42 @@
 {
  "accept": {
-  "at": "2027-01-01 19:28 UTC",
+  "at": "2027-01-02 17:54 UTC",
   "auto": 0,
   "dup": 0,
   "open": 74,
   "queued": 0
  },
  "news:bing": {
-  "at": "2027-01-01 19:28 UTC",
-  "companies": 45,
+  "at": "2027-01-02 17:54 UTC",
+  "companies": 44,
   "error_sample": [],
   "errors": 0,
-  "fetched": 654,
-  "kept": 601
+  "fetched": 651,
+  "kept": 598
  },
  "news:gdelt": {
-  "at": "2027-01-01 19:28 UTC",
-  "companies": 1,
+  "at": "2027-01-02 17:54 UTC",
+  "companies": 0,
   "error_sample": [
-   "hp: RuntimeError: GDELT rate limit; skipped for the rest of this run"
+   "stratasys: RuntimeError: GDELT rate limit; skipped for the rest of this run"
   ],
   "errors": 1,
-  "fetched": 3,
+  "fetched": 0,
   "kept": 0
  },
  "news:gnews": {
-  "at": "2027-01-01 19:28 UTC",
-  "companies": 24,
+  "at": "2027-01-02 17:54 UTC",
+  "companies": 19,
   "error_sample": [
-   "heygears: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22HeyGears%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen"
+   "elegoo: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22Elegoo%22+OR+%22ELEGOO%22%29+when%3A3d&hl=en-US&gl=US",
+   "eos: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22EOS%22+%28%223D+printing%22+OR+%223D+printer%22+OR+%22addit"
   ],
-  "errors": 1,
-  "fetched": 155,
-  "kept": 44
+  "errors": 2,
+  "fetched": 105,
+  "kept": 31
  },
  "news:newsroom": {
-  "at": "2027-01-01 19:28 UTC",
+  "at": "2027-01-02 17:54 UTC",
   "companies": 0,
   "error_sample": [],
   "errors": 0,
@@ -43,7 +44,7 @@
   "kept": 0
  },
  "sec": {
-  "at": "2027-01-01 19:21 UTC",
+  "at": "2027-01-02 17:49 UTC",
   "companies": 9,
   "error_sample": [],
   "errors": 0,
